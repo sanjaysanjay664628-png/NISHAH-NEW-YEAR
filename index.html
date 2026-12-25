@@ -15,6 +15,9 @@ button{font:inherit;cursor:pointer}.hero{min-height:100svh;background:radial-gra
 main{max-width:850px;margin:auto;padding:0 20px 70px}.section{padding:76px 0 12px}.section h2{text-align:center;color:var(--wine);font-size:clamp(2rem,6vw,3rem);font-weight:normal;line-height:1.2;margin:0 0 12px}.sub{text-align:center;color:#9a6478;font:12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:28px}.intro{max-width:680px;margin:0 auto;text-align:center;font-size:1.12rem}.heartline{text-align:center;color:#bd7189;font-size:23px;margin:25px}
 .paper{background:#fffdf9;border:1px solid #f0dfe0;border-radius:18px;padding:26px;box-shadow:0 12px 35px #4a19300d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wish,.reason{background:#fff;border:1px solid #f0dfe0;border-radius:15px;padding:17px}.wish b{display:block;color:#9b4968;font:12px Arial,sans-serif;letter-spacing:.12em;margin-bottom:6px}.reason{font-size:.98rem}.reason span{color:#b35e7a;margin-right:7px}
 .promises{padding-left:20px}.promises li{padding:7px 0}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.photo{background:white;padding:9px 9px 18px;box-shadow:0 8px 22px #32101e18;transform:rotate(-1deg)}.photo:nth-child(even){transform:rotate(1.3deg);margin-top:22px}.photo img{width:100%;height:auto;max-height:520px;object-fit:contain;display:block;background:#f4e5e8}.photo small{display:block;text-align:center;padding-top:10px;color:#85556a;font-style:italic}
+.photo img{cursor:zoom-in}.photo:focus-within{outline:2px solid var(--rose)}
+.lightbox{position:fixed;inset:0;z-index:9999;background:rgba(25,7,16,.94);display:none;align-items:center;justify-content:center;padding:22px 64px;touch-action:pan-y}.lightbox.open{display:flex}.lightbox figure{margin:0;max-width:min(900px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}.lightbox img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 12px 45px #0008}.lightbox figcaption{color:#fff4f1;text-align:center;font-size:.98rem}.lb-btn{position:absolute;border:1px solid #ffffff66;background:#ffffff1c;color:white;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font:28px Arial,sans-serif}.lb-close{top:18px;right:18px;font-size:26px}.lb-prev{left:14px;top:50%;transform:translateY(-50%)}.lb-next{right:14px;top:50%;transform:translateY(-50%)}.lb-count{color:#f6dce2;font:12px Arial,sans-serif;letter-spacing:.12em}
+@media(max-width:560px){.lightbox{padding:58px 12px 26px}.lightbox img{max-height:72vh}.lb-btn{width:40px;height:40px}.lb-prev{left:8px}.lb-next{right:8px}.lb-close{top:10px;right:10px}}
 .timeline{border-left:2px solid #e4b6c2;margin:20px 0 0 12px;padding-left:23px}.event{position:relative;padding:0 0 25px}.event:before{content:"♥";position:absolute;left:-33px;top:0;color:#b95f7c;background:var(--cream);padding:0 3px}.event b{color:#8d3d5b}
 .letter{font-size:1.08rem;white-space:normal}.letter p{margin:0 0 17px}.game{text-align:center}.game button{border:0;background:var(--wine2);color:white;border-radius:999px;padding:12px 20px;margin:7px}.game button:hover{background:#8a3658}.answer{min-height:34px;color:#9b4968;font-style:italic;margin-top:10px}
 .secret{margin:70px 0 0;background:linear-gradient(145deg,#351023,#6a2445);color:#fff4f1;border-radius:24px;padding:34px 24px;text-align:center;overflow:hidden}.secret h2{color:#fff4f1}.secret .sub{color:#edbdcb}.count{font:clamp(1.7rem,7vw,3rem) Arial,sans-serif;letter-spacing:.04em;color:#f3c6d1;margin:22px 0}.locked{border:1px solid #b76c88;border-radius:15px;padding:18px;margin-top:20px;background:#ffffff0b}.hidden-letter{display:none;text-align:left;margin-top:22px;background:#fff7f2;color:var(--ink);padding:23px;border-radius:15px}
@@ -106,12 +109,12 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}.t
 <section class="section">
   <div class="sub">05 · Our moments</div><h2>Little pieces of us</h2>
   <div class="gallery">
-    <div class="photo"><img src="photos/memory-1.jpg" alt="A memory together"><small>One of my favourite views ❤️</small></div>
-    <div class="photo"><img src="photos/memory-2.jpg" alt="A memory together"><small>Us, in our own little world</small></div>
-    <div class="photo"><img src="photos/memory-3.jpg" alt="A memory together"><small>A moment I want to keep</small></div>
-    <div class="photo"><img src="photos/memory-4.jpg" alt="A memory together"><small>Every picture has a feeling</small></div>
-    <div class="photo"><img src="photos/memory-5.jpg" alt="A memory together"><small>Hand in hand, heart to heart</small></div>
-    <div class="photo"><img src="photos/memory-6.jpg" alt="A memory together"><small>More memories, please</small></div>
+    <div class="photo"><img src="photos/memory-1.jpg" alt="A memory together" onclick="openMemory(0)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openMemory(0)"><small>One of my favourite views ❤️</small></div>
+    <div class="photo"><img src="photos/memory-2.jpg" alt="A memory together" onclick="openMemory(1)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openMemory(1)"><small>Us, in our own little world</small></div>
+    <div class="photo"><img src="photos/memory-3.jpg" alt="A memory together" onclick="openMemory(2)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openMemory(2)"><small>A moment I want to keep</small></div>
+    <div class="photo"><img src="photos/memory-4.jpg" alt="A memory together" onclick="openMemory(3)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openMemory(3)"><small>Every picture has a feeling</small></div>
+    <div class="photo"><img src="photos/memory-5.jpg" alt="A memory together" onclick="openMemory(4)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openMemory(4)"><small>Hand in hand, heart to heart</small></div>
+    <div class="photo"><img src="photos/memory-6.jpg" alt="A memory together" onclick="openMemory(5)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openMemory(5)"><small>More memories, please</small></div>
   </div>
 </section>
 
@@ -166,11 +169,40 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}.t
   </div>
 </section>
 </main>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Our photo memories" onclick="if(event.target===this)closeMemory()">
+  <button class="lb-btn lb-close" aria-label="Close" onclick="closeMemory()">×</button>
+  <button class="lb-btn lb-prev" aria-label="Previous photo" onclick="changeMemory(-1)">‹</button>
+  <figure><img id="lightboxImage" src="" alt="Our memory"><figcaption id="lightboxCaption"></figcaption><div class="lb-count" id="lightboxCount"></div></figure>
+  <button class="lb-btn lb-next" aria-label="Next photo" onclick="changeMemory(1)">›</button>
+</div>
 <footer>
   Made with love, just for Nishah. <span style="color:#b95f7c">♥</span><br>
   <a class="toplink" href="#top">Back to the beginning ↑</a>
 </footer>
 <script>
+const memories=[
+ ['photos/memory-1.jpg','One of my favourite views ❤️'],
+ ['photos/memory-2.jpg','Us, in our own little world'],
+ ['photos/memory-3.jpg','A moment I want to keep'],
+ ['photos/memory-4.jpg','Every picture has a feeling'],
+ ['photos/memory-5.jpg','Hand in hand, heart to heart'],
+ ['photos/memory-6.jpg','More memories, please']
+];
+let memoryIndex=0,touchStartX=0;
+function showMemory(){
+ const item=memories[memoryIndex];
+ document.getElementById('lightboxImage').src=item[0];
+ document.getElementById('lightboxCaption').textContent=item[1];
+ document.getElementById('lightboxCount').textContent=`${memoryIndex+1} / ${memories.length}`;
+}
+function openMemory(index){memoryIndex=index;showMemory();document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';}
+function closeMemory(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
+function changeMemory(step){memoryIndex=(memoryIndex+step+memories.length)%memories.length;showMemory();}
+document.addEventListener('keydown',e=>{if(!document.getElementById('lightbox').classList.contains('open'))return;if(e.key==='Escape')closeMemory();if(e.key==='ArrowRight')changeMemory(1);if(e.key==='ArrowLeft')changeMemory(-1);});
+const lb=document.getElementById('lightbox');
+lb.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;},{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStartX;if(Math.abs(dx)>45)changeMemory(dx<0?1:-1);},{passive:true});
+
 function quiz(answer){
  const el=document.getElementById('answer');
  el.textContent=answer==='yes'?'Correct, pondaati! January 11 is our day. ❤️':'Almost! January 10 was our cute chat night; January 11 was when you said yes. ❤️';
