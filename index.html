@@ -97,7 +97,8 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  font-family:Georgia,serif;padding:20px;
 }
 #nyCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.nyContent{position:relative;z-index:3;width:100%;max-width:650px}
+.nyContent{position:relative;z-index:3;width:100%;max-width:650px;pointer-events:none}
+.nyContent button{pointer-events:auto}
 .nyTitle{font-size:clamp(38px,10vw,76px);line-height:1.15;color:#ffe5eb;text-shadow:0 0 20px #ff78a5}
 .nyText{color:#f5c7d5;font-size:18px;margin:20px 0}
 .nyBtn{
@@ -105,35 +106,81 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  color:white;padding:15px 30px;border-radius:40px;font-size:17px;
  cursor:pointer;margin-top:20px;box-shadow:0 0 25px #e7a6b566;
 }
-#nyShow{display:none;position:relative;z-index:3}
-#nyPhotoFrame{
- position:relative;width:min(270px,65vw);height:min(38vh,340px);
- margin:0 auto 12px;display:flex;align-items:center;justify-content:center;
+#nyWelcome,#nyMessage{pointer-events:auto}
+#nyShow{display:none;position:absolute;inset:0;z-index:3;pointer-events:none}
+#nyStage{
+ position:absolute;left:0;right:0;bottom:5vh;height:190px;
 }
-#nyPhoto{
- max-width:100%;max-height:100%;object-fit:contain;
- border-radius:18px;filter:drop-shadow(0 0 22px #ff8eb8);
- animation:nyPhotoGlow 2s infinite alternate;
+#nyDoll{
+ position:absolute;left:0;bottom:8px;width:88px;height:155px;
+ transform:translateX(5vw);transition:transform 2.8s ease-in-out;
+ filter:drop-shadow(0 5px 9px #0008);
 }
-@keyframes nyPhotoGlow{to{filter:drop-shadow(0 0 35px #ffb4d0)}}
-.nySpark{
- position:absolute;right:3%;top:28%;font-size:35px;
- animation:nySpark 0.18s infinite alternate;
- filter:drop-shadow(0 0 12px #ffdf78);
+#nyDoll.walking{animation:nyWalk .34s infinite alternate}
+#nyDoll.running{transition-duration:1.05s;animation:nyRun .16s infinite alternate}
+@keyframes nyWalk{to{margin-bottom:5px}}
+@keyframes nyRun{to{margin-bottom:12px}}
+.nyHead{
+ position:absolute;top:0;left:17px;width:58px;height:58px;border-radius:50%;
+ border:3px solid #ffe0eb;overflow:hidden;background:#f3c8b9;
+ box-shadow:0 0 18px #ff8eb8;
 }
-@keyframes nySpark{to{transform:scale(1.35) rotate(15deg);opacity:.55}}
-#nyShowText{color:#ffe3ed;font-size:18px;text-shadow:0 0 12px #ff77a9}
-#nyMessage{display:none;position:relative;z-index:3}
+.nyHead img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.nyHair{
+ position:absolute;top:-4px;left:13px;width:65px;height:28px;
+ border-radius:50% 50% 20% 20%;background:#211018;z-index:2;
+ clip-path:polygon(0 0,100% 0,92% 75%,75% 45%,60% 90%,40% 55%,20% 100%,8% 65%);
+}
+.nyDress{
+ position:absolute;top:57px;left:13px;width:66px;height:64px;
+ background:linear-gradient(145deg,#ffb6cf,#a83d70);
+ clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);
+ border-radius:12px 12px 5px 5px;
+}
+.nyArm{position:absolute;top:65px;width:11px;height:42px;border-radius:10px;background:#efb99e;transform-origin:top}
+.nyArm.left{left:9px;transform:rotate(22deg)}
+.nyArm.right{right:8px;transform:rotate(-25deg)}
+.nyLeg{position:absolute;top:113px;width:12px;height:34px;border-radius:9px;background:#efb99e;transform-origin:top}
+.nyLeg.left{left:31px}.nyLeg.right{left:52px}
+#nyDoll.walking .nyLeg.left{animation:nyLegA .34s infinite alternate}
+#nyDoll.walking .nyLeg.right{animation:nyLegB .34s infinite alternate}
+#nyDoll.running .nyLeg.left{animation:nyLegA .16s infinite alternate}
+#nyDoll.running .nyLeg.right{animation:nyLegB .16s infinite alternate}
+@keyframes nyLegA{to{transform:rotate(28deg)}}
+@keyframes nyLegB{to{transform:rotate(-28deg)}}
+#nyCracker{
+ position:absolute;left:72%;bottom:8px;width:34px;height:48px;
+ border-radius:7px 7px 3px 3px;
+ background:linear-gradient(90deg,#c33b55,#ffcf75,#b72c4a);
+ box-shadow:0 0 14px #ffad57;
+}
+#nyCracker:before{
+ content:"";position:absolute;top:-14px;left:16px;width:3px;height:17px;
+ background:#e6c28b;transform:rotate(25deg);transform-origin:bottom;
+}
+#nyFuse{position:absolute;left:calc(72% + 12px);bottom:67px;color:#fff3a1;font-size:25px;opacity:0}
+#nyFuse.lit{opacity:1;animation:nySpark .15s infinite alternate}
+@keyframes nySpark{to{transform:scale(1.5) rotate(18deg);opacity:.4}}
+#nyShowText{
+ position:absolute;left:10px;right:10px;top:10%;
+ color:#ffe3ed;font-size:clamp(15px,3vw,20px);
+ text-shadow:0 0 12px #ff77a9;text-align:center;
+}
+#nyMessage{display:none;position:relative;z-index:3;pointer-events:auto}
 #nyMessage h1{
  font-size:clamp(35px,9vw,75px);line-height:1.2;
  color:#ffe5a8;text-shadow:0 0 12px #ffbd55,0 0 35px #ff4f91;
  animation:nyGlow 1.5s infinite alternate
 }
+#nyMessage .byline{font-size:clamp(20px,5vw,32px);letter-spacing:.18em;color:#fff0cf;text-shadow:0 0 15px #ffbd55}
 @keyframes nyGlow{to{transform:scale(1.04);text-shadow:0 0 25px #fff,0 0 55px #ff70a8}}
 #nyContinue{display:none}
 @media(max-width:560px){
- #nyPhotoFrame{height:34vh;width:min(230px,65vw)}
  .nyText{font-size:16px}
+ #nyStage{bottom:8vh;height:170px}
+ #nyDoll{transform:translateX(3vw) scale(.88);transform-origin:bottom left}
+ #nyCracker{left:72%;transform:scale(.9);transform-origin:bottom}
+ #nyFuse{left:calc(72% + 10px)}
 }
 </style>
 </head>
@@ -317,6 +364,10 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  <div class="lightbox-count" id="lightboxCount"></div>
 </div>
 
+<!-- BACKGROUND MUSIC: starts when Nishah clicks CLICK HERE -->
+<audio id="nySongOne" preload="auto"></audio>
+<audio id="nySongTwo" preload="auto"></audio>
+
 <!-- FIREWORKS INTRO -->
 <div id="nyIntro">
  <canvas id="nyCanvas"></canvas>
@@ -331,16 +382,24 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
   </div>
 
   <div id="nyShow">
-   <div id="nyPhotoFrame">
-    <img id="nyPhoto" src="photos/nishah.jpeg" alt="Nishah">
-    <div class="nySpark">✨</div>
+   <p id="nyShowText">Nishah is getting ready to light up the sky... ❤️</p>
+   <div id="nyStage">
+    <div id="nyDoll" aria-label="Nishah cartoon doll">
+     <div class="nyHair"></div>
+     <div class="nyHead"><img src="photos/nishah.jpeg" alt="Nishah's face"></div>
+     <div class="nyDress"></div>
+     <div class="nyArm left"></div><div class="nyArm right"></div>
+     <div class="nyLeg left"></div><div class="nyLeg right"></div>
+    </div>
+    <div id="nyCracker" aria-label="Firecracker"></div>
+    <div id="nyFuse">✨</div>
    </div>
-   <p id="nyShowText">Nishah is lighting up the sky for you... ❤️</p>
   </div>
 
   <div id="nyMessage">
    <div style="font-size:45px">🎆❤️🎆</div>
-   <h1>HAPPY NEW YEAR<br>NISHAHHH ❤️</h1>
+   <h1>HAPPYYY NEW YEAR<br>NISHAHHH ❤️</h1>
+   <p class="byline">BY SANJAY</p>
    <p class="nyText">Every new year is more beautiful with you.</p>
    <button class="nyBtn" id="nyContinue">Continue to your surprise ❤️</button>
   </div>
@@ -423,7 +482,7 @@ lightbox.addEventListener('touchend',event=>{
  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))showPhoto(activePhoto+(dx<0?1:-1));
 },{passive:true});
 
-/* NEW YEAR FIREWORKS SHOW */
+/* NEW YEAR FIREWORKS + DOLL + TWO-SONG MUSIC */
 (()=>{
  const intro=document.getElementById('nyIntro');
  const canvas=document.getElementById('nyCanvas');
@@ -431,29 +490,43 @@ lightbox.addEventListener('touchend',event=>{
  const welcome=document.getElementById('nyWelcome');
  const show=document.getElementById('nyShow');
  const message=document.getElementById('nyMessage');
+ const startBtn=document.getElementById('nyStart');
  const continueBtn=document.getElementById('nyContinue');
+ const doll=document.getElementById('nyDoll');
+ const fuse=document.getElementById('nyFuse');
+ const showText=document.getElementById('nyShowText');
+ const songOne=document.getElementById('nySongOne');
+ const songTwo=document.getElementById('nySongTwo');
 
- let W,H,rockets=[],particles=[];
- let running=false,audio=null,animationId=null,launchTimer=null;
- let showTimers=[];
+ const firstFile='Oru Murai Piranthen _ 4K Video Song _ ஒரு முறை பிறந்தேன் _ Nenjirukkum Varai _ Narain _  Poonam Kaur.mp3';
+ const secondFile='Yeh Asaindhaadum - 8K Video Song _ ஏ அசைந்தாடும் _ Paarvai Ondre Pothume _ Kunal _ Monal _ Bharani.mp3';
+ songOne.src='audio/'+encodeURIComponent(firstFile);
+ songTwo.src='audio/'+encodeURIComponent(secondFile);
+ songOne.volume=.88;
+ songTwo.volume=.88;
 
+ // When song one finishes, song two starts automatically.
+ songOne.addEventListener('ended',()=>{
+  songTwo.currentTime=0;
+  songTwo.play().catch(()=>{});
+ });
+
+ let W=0,H=0,rockets=[],particles=[];
+ let running=false,started=false,audio=null,animationId=null;
+ let launchTimer=null,fireworksEndTimer=null,showTimers=[];
  const colors=['#ff75a8','#ffd36e','#8cecff','#ffffff','#c89aff','#ff704d','#9cffac'];
 
  function resize(){
   const dpr=Math.min(window.devicePixelRatio||1,2);
-  W=window.innerWidth;
-  H=window.innerHeight;
-  canvas.width=W*dpr;
-  canvas.height=H*dpr;
-  canvas.style.width=W+'px';
-  canvas.style.height=H+'px';
+  W=window.innerWidth; H=window.innerHeight;
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  canvas.style.width=W+'px'; canvas.style.height=H+'px';
   ctx.setTransform(dpr,0,0,dpr,0,0);
  }
  resize();
  window.addEventListener('resize',resize);
 
- /* Sound starts only after her button tap */
- function startAudio(){
+ function startEffectsAudio(){
   try{
    const AC=window.AudioContext||window.webkitAudioContext;
    if(!AC)return;
@@ -461,7 +534,6 @@ lightbox.addEventListener('touchend',event=>{
    if(audio.state==='suspended')audio.resume();
   }catch(e){}
  }
-
  function makeNoise(duration,volume,frequency,delay=0){
   if(!audio)return;
   try{
@@ -469,246 +541,175 @@ lightbox.addEventListener('touchend',event=>{
    const buffer=audio.createBuffer(1,Math.floor(audio.sampleRate*duration),audio.sampleRate);
    const data=buffer.getChannelData(0);
    for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
-
-   const source=audio.createBufferSource();
-   source.buffer=buffer;
-   const filter=audio.createBiquadFilter();
-   filter.type='lowpass';
-   filter.frequency.value=frequency;
+   const source=audio.createBufferSource();source.buffer=buffer;
+   const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=frequency;
    const gain=audio.createGain();
    gain.gain.setValueAtTime(volume,t);
    gain.gain.exponentialRampToValueAtTime(.001,t+duration);
-   source.connect(filter);
-   filter.connect(gain);
-   gain.connect(audio.destination);
+   source.connect(filter);filter.connect(gain);gain.connect(audio.destination);
    source.start(t);
   }catch(e){}
  }
-
  function whoosh(){
   if(!audio)return;
   try{
-   const t=audio.currentTime;
-   const osc=audio.createOscillator();
-   const gain=audio.createGain();
-   osc.type='sawtooth';
-   osc.frequency.setValueAtTime(90,t);
+   const t=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
+   osc.type='sawtooth';osc.frequency.setValueAtTime(90,t);
    osc.frequency.exponentialRampToValueAtTime(700,t+.55);
    gain.gain.setValueAtTime(.001,t);
-   gain.gain.linearRampToValueAtTime(.10,t+.12);
+   gain.gain.linearRampToValueAtTime(.035,t+.12);
    gain.gain.exponentialRampToValueAtTime(.001,t+.58);
-   osc.connect(gain);
-   gain.connect(audio.destination);
-   osc.start(t);
-   osc.stop(t+.6);
-   makeNoise(.55,.12,1400);
+   osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.6);
+   makeNoise(.45,.035,1400);
   }catch(e){}
  }
-
  function boom(){
   if(!audio)return;
-  makeNoise(.8,.55,2400);
+  makeNoise(.65,.16,2200);
   try{
-   const t=audio.currentTime;
-   const osc=audio.createOscillator();
-   const gain=audio.createGain();
-   osc.type='sine';
-   osc.frequency.setValueAtTime(110,t);
-   osc.frequency.exponentialRampToValueAtTime(32,t+.65);
-   gain.gain.setValueAtTime(.42,t);
-   gain.gain.exponentialRampToValueAtTime(.001,t+.7);
-   osc.connect(gain);
-   gain.connect(audio.destination);
-   osc.start(t);
-   osc.stop(t+.72);
+   const t=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(110,t);
+   osc.frequency.exponentialRampToValueAtTime(32,t+.55);
+   gain.gain.setValueAtTime(.16,t);
+   gain.gain.exponentialRampToValueAtTime(.001,t+.6);
+   osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.62);
   }catch(e){}
  }
-
- function launchRocket(){
-  const x=W*(.12+Math.random()*.76);
-  const targetY=H*(.12+Math.random()*.36);
-  const color=colors[Math.floor(Math.random()*colors.length)];
-
-  rockets.push({
-   x,y:H+5,
-   vx:(Math.random()-.5)*1.3,
-   vy:-(8+Math.random()*3),
-   targetY,color,
-   trail:[]
-  });
-  whoosh();
- }
-
  function addParticle(x,y,vx,vy,color,size,life){
-  particles.push({x,y,vx,vy,color,size,life,max:life,twinkle:Math.random()});
+  particles.push({x,y,vx,vy,color,size,life,max:life});
  }
-
- function explode(x,y,color,amount=100){
+ function explode(x,y,color,amount=105){
   boom();
-
   for(let i=0;i<amount;i++){
-   const angle=Math.PI*2*Math.random();
-   const speed=1.3+Math.random()*6.2;
-   addParticle(
-    x,y,
-    Math.cos(angle)*speed,
-    Math.sin(angle)*speed,
-    Math.random()<.17?'#ffffff':color,
-    1.3+Math.random()*2.6,
-    65+Math.random()*45
-   );
+   const angle=Math.PI*2*Math.random(),speed=1.3+Math.random()*6.2;
+   addParticle(x,y,Math.cos(angle)*speed,Math.sin(angle)*speed,
+    Math.random()<.18?'#ffffff':color,1.3+Math.random()*2.6,65+Math.random()*45);
   }
-
-  // Small glitter falling from the explosion
   for(let i=0;i<28;i++){
-   const angle=Math.PI*2*Math.random();
-   const speed=Math.random()*3;
+   const angle=Math.PI*2*Math.random(),speed=Math.random()*3;
    addParticle(x,y,Math.cos(angle)*speed,Math.sin(angle)*speed,
     '#fff1b8',1+Math.random()*1.5,45+Math.random()*30);
   }
  }
-
  function heartBurst(x,y){
-  const color='#ff8ab8';
-  for(let i=0;i<150;i++){
-   const t=Math.PI*2*i/150;
+  for(let i=0;i<160;i++){
+   const t=Math.PI*2*i/160;
    const hx=16*Math.pow(Math.sin(t),3);
    const hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
-   addParticle(x,y,hx*.20,hy*.20,color,2+Math.random()*1.5,100+Math.random()*25);
+   addParticle(x,y,hx*.20,hy*.20,'#ff8ab8',2+Math.random()*1.5,100+Math.random()*25);
   }
   boom();
  }
-
- function drawRocket(r){
-  r.trail.push({x:r.x,y:r.y});
-  if(r.trail.length>12)r.trail.shift();
-
-  for(let i=0;i<r.trail.length;i++){
-   const p=r.trail[i];
-   ctx.globalAlpha=i/r.trail.length*.7;
-   ctx.fillStyle=r.color;
-   ctx.beginPath();
-   ctx.arc(p.x,p.y,1.5+i*.09,0,Math.PI*2);
-   ctx.fill();
-  }
-
-  ctx.globalAlpha=1;
-  ctx.shadowBlur=18;
-  ctx.shadowColor=r.color;
-  ctx.fillStyle='#ffffff';
-  ctx.beginPath();
-  ctx.arc(r.x,r.y,3,0,Math.PI*2);
-  ctx.fill();
-  ctx.shadowBlur=0;
+ function launchRocket(startX=null,startY=null){
+  const x=startX===null?W*(.10+Math.random()*.80):startX;
+  const y=startY===null?H+5:startY;
+  const targetY=H*(.10+Math.random()*.38);
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  rockets.push({x,y,vx:(Math.random()-.5)*1.3,vy:-(8+Math.random()*3),targetY,color,trail:[]});
+  whoosh();
  }
-
+ function drawRocket(r){
+  r.trail.push({x:r.x,y:r.y});if(r.trail.length>12)r.trail.shift();
+  for(let i=0;i<r.trail.length;i++){
+   const p=r.trail[i];ctx.globalAlpha=i/r.trail.length*.7;
+   ctx.fillStyle=r.color;ctx.beginPath();ctx.arc(p.x,p.y,1.5+i*.09,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.shadowBlur=18;ctx.shadowColor=r.color;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(r.x,r.y,3,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ }
  function frame(){
   if(!running)return;
-
-  ctx.fillStyle='rgba(18,5,15,.20)';
-  ctx.fillRect(0,0,W,H);
-
+  ctx.fillStyle='rgba(18,5,15,.20)';ctx.fillRect(0,0,W,H);
   for(let i=rockets.length-1;i>=0;i--){
-   const r=rockets[i];
-   r.x+=r.vx;
-   r.y+=r.vy;
-   r.vy+=.045;
-   drawRocket(r);
-
-   if(r.y<=r.targetY||r.vy>=0){
-    explode(r.x,r.y,r.color);
-    rockets.splice(i,1);
-   }
+   const r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.045;drawRocket(r);
+   if(r.y<=r.targetY||r.vy>=0){explode(r.x,r.y,r.color);rockets.splice(i,1);}
   }
-
   for(let i=particles.length-1;i>=0;i--){
-   const p=particles[i];
-   p.x+=p.vx;
-   p.y+=p.vy;
-   p.vx*=.986;
-   p.vy=p.vy*.986+.045;
-   p.life--;
-
-   const alpha=Math.max(0,p.life/p.max);
-   ctx.globalAlpha=alpha;
-   ctx.fillStyle=p.color;
-   ctx.shadowBlur=10;
-   ctx.shadowColor=p.color;
-   ctx.beginPath();
-   ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-   ctx.fill();
-
+   const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.986;p.vy=p.vy*.986+.045;p.life--;
+   ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;
+   ctx.shadowBlur=10;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
    if(p.life<=0)particles.splice(i,1);
   }
-
-  ctx.globalAlpha=1;
-  ctx.shadowBlur=0;
+  ctx.globalAlpha=1;ctx.shadowBlur=0;
   animationId=requestAnimationFrame(frame);
  }
-
- function later(fn,delay){
-  const timer=setTimeout(fn,delay);
-  showTimers.push(timer);
- }
-
- function finishShow(){
-  // Grand finale: colourful bursts followed by a heart-shaped burst
-  for(let i=0;i<6;i++){
-   later(()=>{
-    explode(W*(.10+i*.16),H*(.18+Math.random()*.23),colors[i%colors.length],125);
-   },i*380);
+ function later(fn,delay){const t=setTimeout(fn,delay);showTimers.push(t);}
+ function showFinale(){
+  for(let i=0;i<7;i++){
+   later(()=>explode(W*(.08+i*.14),H*(.16+Math.random()*.24),colors[i%colors.length],125),i*360);
   }
-
+  later(()=>heartBurst(W/2,H*.30),2600);
   later(()=>{
-   heartBurst(W/2,H*.30);
-  },2500);
-
-  later(()=>{
+   running=false;
+   if(animationId)cancelAnimationFrame(animationId);
    show.style.display='none';
    message.style.display='block';
    continueBtn.style.display='inline-block';
-  },4300);
+  },4700);
  }
+ function stopFireworks(){
+  if(launchTimer){clearInterval(launchTimer);launchTimer=null;}
+  // The continuous 60-second launch period is over; finish with a heart-shaped finale.
+  showText.textContent='For you, Nishahhh... ❤️';
+  showFinale();
+ }
+ function startFireworksAfterFuse(){
+  const crackerX=W*.72+17;
+  launchRocket(crackerX,H-45);
+  launchTimer=setInterval(()=>launchRocket(),850);
+  fireworksEndTimer=setTimeout(stopFireworks,60000);
+ }
+ function beginDollSequence(){
+  doll.classList.add('walking');
+  const walkX=Math.max(45,Math.min(W*.72-110,W-145));
+  doll.style.transform='translateX('+walkX+'px)';
+  showText.textContent='Nishah is walking to light the cracker... ❤️';
+  later(()=>{
+   doll.classList.remove('walking');
+   fuse.classList.add('lit');
+   showText.textContent='Lighting the fuse... ✨';
+  },2850);
+  later(()=>{
+   doll.style.transform='translateX('+walkX+'px) rotateY(180deg)';
+   showText.textContent='Run, Nishah, run! 🎆';
+  },3850);
+  later(()=>{
+   doll.classList.add('running');
+   doll.style.transform='translateX(5vw) rotateY(180deg)';
+  },4050);
+  later(()=>{
+   doll.classList.remove('running');
+   showText.textContent='Here comes your sky full of fireworks... ❤️';
+   startFireworksAfterFuse();
+  },5350);
+ }
+ startBtn.addEventListener('click',()=>{
+  if(started)return;
+  started=true;
+  startEffectsAudio();
 
- document.getElementById('nyStart').addEventListener('click',()=>{
-  if(running)return;
-
-  running=true;
-  startAudio();
+  // Music starts on the same tap as the doll begins walking.
+  songOne.currentTime=0;
+  songOne.play().catch(()=>{});
 
   welcome.style.display='none';
   message.style.display='none';
   show.style.display='block';
-
-  // Start the animated rocket show
-  launchRocket();
+  running=true;
   frame();
-
-  let count=0;
-  launchTimer=setInterval(()=>{
-   launchRocket();
-   count++;
-   if(count>=13){
-    clearInterval(launchTimer);
-    launchTimer=null;
-    later(finishShow,900);
-   }
-  },750);
+  beginDollSequence();
  });
 
  continueBtn.addEventListener('click',()=>{
-  running=false;
-
+  // Do not pause either song: music continues on the main website.
   if(launchTimer)clearInterval(launchTimer);
+  if(fireworksEndTimer)clearTimeout(fireworksEndTimer);
   showTimers.forEach(clearTimeout);
   if(animationId)cancelAnimationFrame(animationId);
-
+  running=false;
   intro.remove();
-
-  if(audio&&audio.state==='running')audio.suspend();
  });
-})();
-</script>
+})();</script>
 
 </body>
 </html>
