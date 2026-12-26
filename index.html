@@ -818,5 +818,38 @@ lightbox.addEventListener('touchend',event=>{
     startFireworksAfterFuse();
   },13500);
 }
+ // CLICK HERE BUTTON
+startBtn.addEventListener('click', async()=>{
+  if(started)return;
+  started=true;
+
+  startEffectsAudio();
+
+  welcome.style.display='none';
+  show.style.display='block';
+
+  running=true;
+  ctx.clearRect(0,0,W,H);
+  frame();
+
+  beginDollSequence();
+
+  songOne.currentTime=0;
+
+  try{
+    await songOne.play();
+  }catch(error){
+    console.log('Song playback error:',error);
+  }
+
+  cueTimer=setInterval(()=>{
+    if(songOne.currentTime>=28){
+      clearInterval(cueTimer);
+      startFireworksAtSongCue();
+    }
+  },50);
+});
+})();
+</script>
 </body>
 </html>
