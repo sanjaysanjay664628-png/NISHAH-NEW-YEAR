@@ -96,7 +96,26 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  font-family:Georgia,serif;padding:20px;
 }
 #nyCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.nyContent{position:relative;z-index:3;width:100%;max-width:650px;pointer-events:none}
+.nyContent{
+ position:absolute;
+ inset:0;
+ z-index:3;
+ width:100%;
+ max-width:none;
+ height:100%;
+ pointer-events:none;
+}
+
+#nyWelcome{
+ position:absolute;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ text-align:center;
+}
 .nyContent button{pointer-events:auto}
 .nyTitle{font-size:clamp(38px,10vw,76px);line-height:1.15;color:#ffe5eb;text-shadow:0 0 20px #ff78a5}
 .nyText{color:#f5c7d5;font-size:18px;margin:20px 0}
@@ -106,7 +125,15 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  cursor:pointer;margin-top:20px;box-shadow:0 0 25px #e7a6b566;
 }
 #nyWelcome,#nyMessage{pointer-events:auto}
-#nyShow{display:none;position:absolute;inset:0;z-index:3;pointer-events:none}
+#nyShow{
+ display:none;
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:3;
+ pointer-events:none;
+}
 #nyStage{
  position:absolute;left:0;right:0;bottom:5vh;height:190px;
 }
@@ -124,7 +151,14 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  border:3px solid #ffe0eb;overflow:hidden;background:#f3c8b9;
  box-shadow:0 0 18px #ff8eb8;
 }
-.nyHead img{width:100%;height:100%;object-fit:cover;object-position:50% 5%;transform:scale(2.8);transform-origin:50% 8%}
+.nyHead img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:50% 18%;
+ transform:scale(3.4);
+ transform-origin:50% 18%;
+}
 .nyHair{
  position:absolute;top:-4px;left:13px;width:65px;height:28px;
  border-radius:50% 50% 20% 20%;background:#211018;z-index:2;
@@ -138,7 +172,42 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
 }
 .nyArm{position:absolute;top:65px;width:11px;height:50px;border-radius:10px;background:#efb99e;transform-origin:top}
 .nyArm.left{left:9px;transform:rotate(22deg)}
-.nyArm.right{right:8px;transform:rotate(-25deg);transition:transform .4s ease}
+.nyArm.right{
+ right:8px;
+ top:45px;
+ transform:rotate(-25deg);
+ transform-origin:top center;
+ transition:transform .4s ease;
+}
+
+#nyDoll.lighting .nyArm.right{
+ transform:rotate(-65deg);
+}
+
+#nyDoll.lighting .nyArm.right:after{
+ content:'';
+ position:absolute;
+ right:-3px;
+ bottom:-4px;
+ width:15px;
+ height:13px;
+ border-radius:50%;
+ background:#efb99e;
+ box-shadow:0 0 12px #ffd38a;
+}
+
+#nyCracker.lit{
+ box-shadow:0 0 30px #ffad57,0 0 45px #ff493f;
+ animation:nySpark .15s infinite alternate;
+}
+
+#nyCracker.lit:after{
+ content:'🔥';
+ position:absolute;
+ top:-34px;
+ left:8px;
+ font-size:21px;
+}
 #nyDoll.lighting .nyArm.right{transform:rotate(90deg)}
 #nyDoll.lighting .nyArm.right:after{content:'';position:absolute;right:-3px;bottom:-4px;width:15px;height:13px;border-radius:50%;background:#efb99e;box-shadow:0 0 8px #ffd38a}
 .nyLeg{position:absolute;top:113px;width:12px;height:34px;border-radius:9px;background:#efb99e;transform-origin:top}
@@ -679,7 +748,11 @@ lightbox.addEventListener('touchend',event=>{
    doll.classList.add('lighting');
    showText.textContent='Nishah is reaching down to light the fuse... ✨';
   },4800);
-  later(()=>{fuse.classList.add('lit');},5200);
+  later(()=>{
+ fuse.classList.add('lit');
+ document.getElementById('nyCracker').classList.add('lit');
+ showText.textContent='The fuse is burning! 🔥';
+},5200);
   later(()=>{
    doll.classList.remove('lighting');
    doll.style.transform='translateX('+walkX+'px) rotateY(180deg)';
