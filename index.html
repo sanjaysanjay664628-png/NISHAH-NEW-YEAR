@@ -763,10 +763,14 @@ lightbox.addEventListener('touchend',event=>{
    doll.style.transform='translateX(5vw) rotateY(180deg)';
   },6500);
   later(()=>{
-   doll.classList.remove('running');
-   showText.textContent='Waiting for the perfect moment... ❤️';
-   startFireworksAfterFuse();
-  },7550);
+ doll.classList.remove('running');
+ showText.textContent='Look! The cracker is launching! 🎆';
+
+ // Rocket launches from the exact cracker position.
+ launchRocket(W*.72+17,H-56);
+
+ startFireworksAfterFuse();
+},7550);
  }
  startBtn.addEventListener('click',()=>{
   if(started)return;
