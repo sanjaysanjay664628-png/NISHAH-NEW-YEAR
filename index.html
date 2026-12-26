@@ -124,7 +124,24 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  color:white;padding:15px 30px;border-radius:40px;font-size:17px;
  cursor:pointer;margin-top:20px;box-shadow:0 0 25px #e7a6b566;
 }
-#nyWelcome,#nyMessage{pointer-events:auto}
+#nyWelcome{
+ position:absolute;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ text-align:center;
+ pointer-events:auto;
+ z-index:10;
+}
+
+#nyWelcome button{
+ pointer-events:auto;
+ position:relative;
+ z-index:11;
+}
 #nyShow{
  display:none;
  position:absolute;
