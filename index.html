@@ -243,4 +243,155 @@ document.addEventListener('keydown',event=>{if(!lightbox.classList.contains('ope
 lightbox.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].clientX;touchStartY=event.changedTouches[0].clientY;},{passive:true});
 lightbox.addEventListener('touchend',event=>{const dx=event.changedTouches[0].clientX-touchStartX;const dy=event.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))showPhoto(activePhoto+(dx<0?1:-1));},{passive:true});
 </script>
+  
+<style>
+#nyIntro{
+ position:fixed;inset:0;z-index:99999;
+ background:radial-gradient(circle at center,#50162f,#170711 75%);
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;color:white;overflow:hidden;
+ font-family:Georgia,serif;padding:20px;
+}
+#nyCanvas{position:absolute;inset:0;width:100%;height:100%}
+.nyContent{position:relative;z-index:2;width:100%;max-width:650px}
+.nyTitle{font-size:clamp(38px,10vw,76px);line-height:1.15;color:#ffe5eb;text-shadow:0 0 20px #ff78a5}
+.nyText{color:#f5c7d5;font-size:18px;margin:20px 0}
+.nyBtn{
+ border:1px solid #e8bd78;background:linear-gradient(135deg,#a64d70,#571b3b);
+ color:white;padding:15px 30px;border-radius:40px;font-size:17px;
+ cursor:pointer;margin-top:20px;box-shadow:0 0 25px #e7a6b566
+}
+#nyMessage{display:none}
+#nyContinue{display:none}
+#nyMessage h1{
+ font-size:clamp(35px,9vw,75px);line-height:1.2;
+ color:#ffe5a8;text-shadow:0 0 12px #ffbd55,0 0 35px #ff4f91;
+ animation:nyGlow 1.5s infinite alternate
+}
+@keyframes nyGlow{to{transform:scale(1.04);text-shadow:0 0 25px #fff,0 0 55px #ff70a8}}
+</style>
+
+<div id="nyIntro">
+ <canvas id="nyCanvas"></canvas>
+ <div class="nyContent">
+  <div id="nyWelcome">
+   <div style="font-size:48px">❤️</div>
+   <h1 class="nyTitle">Heyy Nishahhh</h1>
+   <p class="nyText">I have a little surprise for you...</p>
+   <button class="nyBtn" id="nyStart">✨ CLICK HERE ✨</button>
+   <p style="font-size:12px;color:#e7a6b5;margin-top:20px">Tap to begin your surprise 🎆</p>
+  </div>
+  <div id="nyMessage">
+   <div style="font-size:45px">🎆❤️🎆</div>
+   <h1>HAPPY NEW YEAR<br>NISHAHHH ❤️</h1>
+   <p class="nyText">Every new year is more beautiful with you.</p>
+   <button class="nyBtn" id="nyContinue">Continue to your surprise ❤️</button>
+  </div>
+ </div>
+</div>
+
+<script>
+(()=>{
+ const intro=document.getElementById('nyIntro');
+ const canvas=document.getElementById('nyCanvas');
+ const ctx=canvas.getContext('2d');
+ let W,H,rockets=[],particles=[],running=false,audio=null;
+
+ function resize(){
+  W=canvas.width=innerWidth;
+  H=canvas.height=innerHeight;
+ }
+ resize();
+ window.addEventListener('resize',resize);
+
+ function sound(){
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(!AC)return;
+   if(!audio)audio=new AC();
+   if(audio.state==='suspended')audio.resume();
+   const t=audio.currentTime;
+   const osc=audio.createOscillator();
+   const gain=audio.createGain();
+   osc.type='sawtooth';
+   osc.frequency.setValueAtTime(180,t);
+   osc.frequency.exponentialRampToValueAtTime(45,t+.35);
+   gain.gain.setValueAtTime(.16,t);
+   gain.gain.exponentialRampToValueAtTime(.001,t+.38);
+   osc.connect(gain);gain.connect(audio.destination);
+   osc.start(t);osc.stop(t+.4);
+
+   const buffer=audio.createBuffer(1,audio.sampleRate*.35,audio.sampleRate);
+   const data=buffer.getChannelData(0);
+   for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(1-i/data.length);
+   const noise=audio.createBufferSource();
+   noise.buffer=buffer;
+   const filter=audio.createBiquadFilter();
+   filter.type='lowpass';filter.frequency.value=1800;
+   const ng=audio.createGain();
+   ng.gain.setValueAtTime(.2,t+.28);
+   ng.gain.exponentialRampToValueAtTime(.001,t+.85);
+   noise.connect(filter);filter.connect(ng);ng.connect(audio.destination);
+   noise.start(t+.28);noise.stop(t+.9);
+  }catch(e){}
+ }
+
+ function launch(){
+  const x=W*(.15+Math.random()*.7);
+  const y=H*(.15+Math.random()*.42);
+  const colors=['#ff75a8','#ffd36e','#8cecff','#ffffff','#c89aff'];
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<65;i++){
+   const angle=Math.PI*2*i/65;
+   const speed=1.5+Math.random()*4;
+   particles.push({
+    x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+    life:65+Math.random()*30,max:95,color,
+    size:1.5+Math.random()*2
+   });
+  }
+ }
+
+ function frame(){
+  if(!running)return;
+  ctx.fillStyle='rgba(18,5,15,.22)';
+  ctx.fillRect(0,0,W,H);
+  particles.forEach(p=>{
+   p.x+=p.vx;p.y+=p.vy;
+   p.vx*=.985;p.vy=p.vy*.985+.025;p.life--;
+   ctx.globalAlpha=Math.max(0,p.life/p.max);
+   ctx.fillStyle=p.color;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  particles=particles.filter(p=>p.life>0);
+  requestAnimationFrame(frame);
+ }
+
+ document.getElementById('nyStart').addEventListener('click',()=>{
+  if(running)return;
+  running=true;
+  sound();
+  launch();frame();
+  document.getElementById('nyWelcome').style.display='none';
+  document.getElementById('nyMessage').style.display='block';
+
+  let count=0;
+  const show=setInterval(()=>{
+   launch();sound();count++;
+   if(count>=9)clearInterval(show);
+  },850);
+
+  setTimeout(()=>{
+   document.getElementById('nyContinue').style.display='inline-block';
+  },3500);
+ });
+
+ document.getElementById('nyContinue').addEventListener('click',()=>{
+  running=false;
+  intro.remove();
+  if(audio&&audio.state==='running')audio.suspend();
+ });
+})();
+</script>
 </body></html>
