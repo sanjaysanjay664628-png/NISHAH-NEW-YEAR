@@ -139,7 +139,8 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
 }
 .nyArm{position:absolute;top:65px;width:11px;height:42px;border-radius:10px;background:#efb99e;transform-origin:top}
 .nyArm.left{left:9px;transform:rotate(22deg)}
-.nyArm.right{right:8px;transform:rotate(-25deg)}
+.nyArm.right{right:8px;transform:rotate(-25deg);transition:transform .4s ease}
+#nyDoll.lighting .nyArm.right{transform:rotate(82deg)}
 .nyLeg{position:absolute;top:113px;width:12px;height:34px;border-radius:9px;background:#efb99e;transform-origin:top}
 .nyLeg.left{left:31px}.nyLeg.right{left:52px}
 #nyDoll.walking .nyLeg.left{animation:nyLegA .34s infinite alternate}
@@ -166,7 +167,7 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  color:#ffe3ed;font-size:clamp(15px,3vw,20px);
  text-shadow:0 0 12px #ff77a9;text-align:center;
 }
-#nyMessage{display:none;position:relative;z-index:3;pointer-events:auto}
+#nyMessage{display:none;position:fixed;inset:0;z-index:100001;pointer-events:auto;align-items:center;justify-content:center;flex-direction:column;padding:24px;background:rgba(18,5,15,.24)}
 #nyMessage h1{
  font-size:clamp(35px,9vw,75px);line-height:1.2;
  color:#ffe5a8;text-shadow:0 0 12px #ffbd55,0 0 35px #ff4f91;
@@ -502,8 +503,8 @@ lightbox.addEventListener('touchend',event=>{
  const secondFile='Yeh Asaindhaadum - 8K Video Song _ ஏ அசைந்தாடும் _ Paarvai Ondre Pothume _ Kunal _ Monal _ Bharani.mp3';
  songOne.src='audio/'+encodeURIComponent(firstFile);
  songTwo.src='audio/'+encodeURIComponent(secondFile);
- songOne.volume=.88;
- songTwo.volume=.88;
+ songOne.volume=.22;
+ songTwo.volume=.22;
 
  // When song one finishes, song two starts automatically.
  songOne.addEventListener('ended',()=>{
@@ -514,6 +515,7 @@ lightbox.addEventListener('touchend',event=>{
  let W=0,H=0,rockets=[],particles=[];
  let running=false,started=false,audio=null,animationId=null;
  let launchTimer=null,fireworksEndTimer=null,showTimers=[];
+ let cueTimer=null,fireworksStarted=false;
  const colors=['#ff75a8','#ffd36e','#8cecff','#ffffff','#c89aff','#ff704d','#9cffac'];
 
  function resize(){
@@ -634,54 +636,62 @@ lightbox.addEventListener('touchend',event=>{
   animationId=requestAnimationFrame(frame);
  }
  function later(fn,delay){const t=setTimeout(fn,delay);showTimers.push(t);}
- function showFinale(){
-  for(let i=0;i<7;i++){
-   later(()=>explode(W*(.08+i*.14),H*(.16+Math.random()*.24),colors[i%colors.length],125),i*360);
-  }
-  later(()=>heartBurst(W/2,H*.30),2600);
-  later(()=>{
-   running=false;
-   if(animationId)cancelAnimationFrame(animationId);
-   show.style.display='none';
-   message.style.display='block';
-   continueBtn.style.display='inline-block';
-  },4700);
+ function showNewYearMessage(){
+  // This cue is tied to the song's 00:28 point after the click.
+  message.style.display='flex';
+  continueBtn.style.display='none';
  }
  function stopFireworks(){
   if(launchTimer){clearInterval(launchTimer);launchTimer=null;}
-  // The continuous 60-second launch period is over; finish with a heart-shaped finale.
-  showText.textContent='For you, Nishahhh... ❤️';
-  showFinale();
+  // Final heart-shaped burst; the message stays visible while fireworks finish.
+  heartBurst(W/2,H*.30);
+  for(let i=0;i<5;i++){
+   later(()=>explode(W*(.12+i*.19),H*(.18+Math.random()*.20),colors[i%colors.length],95),i*260);
+  }
+  later(()=>{continueBtn.style.display='inline-block';},2200);
+ }
+ function startFireworksAtSongCue(){
+  if(fireworksStarted)return;
+  fireworksStarted=true;
+  // The first sky burst and greeting happen at exactly 28 seconds after CLICK HERE.
+  explode(W*.72,H*.23,'#ffd36e',150);
+  showNewYearMessage();
+  launchTimer=setInterval(()=>launchRocket(),650);
+  fireworksEndTimer=setTimeout(stopFireworks,20000);
  }
  function startFireworksAfterFuse(){
-  const crackerX=W*.72+17;
-  launchRocket(crackerX,H-45);
-  launchTimer=setInterval(()=>launchRocket(),850);
-  fireworksEndTimer=setTimeout(stopFireworks,60000);
+  // The audio-time watcher below waits for the exact lyric cue at 00:28.
  }
  function beginDollSequence(){
   doll.classList.add('walking');
   const walkX=Math.max(45,Math.min(W*.72-110,W-145));
   doll.style.transform='translateX('+walkX+'px)';
   showText.textContent='Nishah is walking to light the cracker... ❤️';
+  // Stop beside the cracker and pause for a full two seconds.
   later(()=>{
    doll.classList.remove('walking');
-   fuse.classList.add('lit');
-   showText.textContent='Lighting the fuse... ✨';
-  },2850);
+   showText.textContent='Just a second... ❤️';
+  },2800);
+  // Reach out and visibly light the fuse after the two-second pause.
   later(()=>{
+   doll.classList.add('lighting');
+   showText.textContent='Lighting the fuse... ✨';
+  },4800);
+  later(()=>{fuse.classList.add('lit');},5200);
+  later(()=>{
+   doll.classList.remove('lighting');
    doll.style.transform='translateX('+walkX+'px) rotateY(180deg)';
    showText.textContent='Run, Nishah, run! 🎆';
-  },3850);
+  },6200);
   later(()=>{
    doll.classList.add('running');
    doll.style.transform='translateX(5vw) rotateY(180deg)';
-  },4050);
+  },6500);
   later(()=>{
    doll.classList.remove('running');
-   showText.textContent='Here comes your sky full of fireworks... ❤️';
+   showText.textContent='Waiting for the perfect moment... ❤️';
    startFireworksAfterFuse();
-  },5350);
+  },7550);
  }
  startBtn.addEventListener('click',()=>{
   if(started)return;
@@ -691,6 +701,12 @@ lightbox.addEventListener('touchend',event=>{
   // Music starts on the same tap as the doll begins walking.
   songOne.currentTime=0;
   songOne.play().catch(()=>{});
+  cueTimer=setInterval(()=>{
+   if(!fireworksStarted && songOne.currentTime>=28){
+    clearInterval(cueTimer);cueTimer=null;
+    startFireworksAtSongCue();
+   }
+  },25);
 
   welcome.style.display='none';
   message.style.display='none';
@@ -704,6 +720,7 @@ lightbox.addEventListener('touchend',event=>{
   // Do not pause either song: music continues on the main website.
   if(launchTimer)clearInterval(launchTimer);
   if(fireworksEndTimer)clearTimeout(fireworksEndTimer);
+  if(cueTimer)clearInterval(cueTimer);
   showTimers.forEach(clearTimeout);
   if(animationId)cancelAnimationFrame(animationId);
   running=false;
