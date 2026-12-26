@@ -152,12 +152,12 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  box-shadow:0 0 18px #ff8eb8;
 }
 .nyHead img{
- width:100%;
- height:100%;
- object-fit:cover;
- object-position:50% 18%;
- transform:scale(3.4);
- transform-origin:50% 18%;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:58% 36%;
+  transform:scale(2.5);
+  transform-origin:58% 36%;
 }
 .nyHair{
  position:absolute;top:-4px;left:13px;width:65px;height:28px;
@@ -195,7 +195,17 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  background:#efb99e;
  box-shadow:0 0 12px #ffd38a;
 }
+#nyDoll.covering .nyArm.left{
+  top:52px;
+  transform:rotate(150deg);
+  transition:transform .5s ease;
+}
 
+#nyDoll.covering .nyArm.right{
+  top:52px;
+  transform:rotate(-150deg);
+  transition:transform .5s ease;
+}
 #nyCracker.lit{
  box-shadow:0 0 30px #ffad57,0 0 45px #ff493f;
  animation:nySpark .15s infinite alternate;
@@ -732,80 +742,64 @@ lightbox.addEventListener('touchend',event=>{
   // The audio-time watcher below waits for the exact lyric cue at 00:28.
  }
  function beginDollSequence(){
+  const startX = W * 0.05;
+  const crackerX = W * 0.72;
+  const stopX = crackerX - 98;
+
   doll.classList.add('walking');
-  // Stop with the doll's reaching hand directly over the fuse, not beyond the cracker.
-  const crackerLeft=W*.72;
-  const walkX=Math.max(20,Math.min(W-100,crackerLeft-98));
-  doll.style.transform='translateX('+walkX+'px)';
-  showText.textContent='Nishah is walking right up to the cracker... ❤️';
-  // Stop beside the cracker and pause for a full two seconds.
-  later(()=>{
-   doll.classList.remove('walking');
-   showText.textContent='Just a second... ❤️';
-  },2800);
-  // Reach out and visibly light the fuse after the two-second pause.
-  later(()=>{
-   doll.classList.add('lighting');
-   showText.textContent='Nishah is reaching down to light the fuse... ✨';
-  },4800);
-  later(()=>{
- fuse.classList.add('lit');
- document.getElementById('nyCracker').classList.add('lit');
- showText.textContent='The fuse is burning! 🔥';
-},5200);
-  later(()=>{
-   doll.classList.remove('lighting');
-   doll.style.transform='translateX('+walkX+'px) rotateY(180deg)';
-   showText.textContent='Run, Nishah, run! 🎆';
-  },6200);
-  later(()=>{
-   doll.classList.add('running');
-   doll.style.transform='translateX(5vw) rotateY(180deg)';
-  },6500);
-  later(()=>{
- doll.classList.remove('running');
- showText.textContent='Look! The cracker is launching! 🎆';
+  doll.style.transform = 'translateX(' + startX + 'px)';
+  showText.textContent = 'Nishah is walking towards the cracker... ❤️';
 
- // Rocket launches from the exact cracker position.
- launchRocket(W*.72+17,H-56);
+  // Slow walk towards the cracker
+  later(()=>{
+    doll.style.transition = 'transform 4.5s linear';
+    doll.style.transform = 'translateX(' + stopX + 'px)';
+  },100);
 
- startFireworksAfterFuse();
-},7550);
- }
- startBtn.addEventListener('click',()=>{
-  if(started)return;
-  started=true;
-  startEffectsAudio();
+  // Stop near the cracker
+  later(()=>{
+    doll.classList.remove('walking');
+    showText.textContent = 'Just a second... ❤️';
+  },4600);
 
-  // Music starts on the same tap as the doll begins walking.
-  songOne.currentTime=0;
-  songOne.play().catch(()=>{});
-  cueTimer=setInterval(()=>{
-   if(!fireworksStarted && songOne.currentTime>=28){
-    clearInterval(cueTimer);cueTimer=null;
-    startFireworksAtSongCue();
-   }
-  },25);
+  // Wait for 2 seconds, then reach towards the fuse
+  later(()=>{
+    doll.classList.add('lighting');
+    showText.textContent = 'Lighting the cracker... ✨';
+  },6600);
 
-  welcome.style.display='none';
-  message.style.display='none';
-  show.style.display='block';
-  running=true;
-  frame();
-  beginDollSequence();
- });
+  // Light the fuse
+  later(()=>{
+    fuse.classList.add('lit');
+    document.getElementById('nyCracker').classList.add('lit');
+    showText.textContent = 'The fuse is burning! 🔥';
+  },7200);
 
- continueBtn.addEventListener('click',()=>{
-  // Do not pause either song: music continues on the main website.
-  if(launchTimer)clearInterval(launchTimer);
-  if(fireworksEndTimer)clearTimeout(fireworksEndTimer);
-  if(cueTimer)clearInterval(cueTimer);
-  showTimers.forEach(clearTimeout);
-  if(animationId)cancelAnimationFrame(animationId);
-  running=false;
-  intro.remove();
- });
-})();</script>
+  // Turn around and run back to the starting position
+  later(()=>{
+    doll.classList.remove('lighting');
+    doll.classList.add('running');
+    doll.style.transition = 'transform 2.5s ease-in';
+    doll.style.transform =
+      'translateX(' + startX + 'px) rotateY(180deg)';
+    showText.textContent = 'Run Nishah, run! 🙈';
+  },8300);
 
+  // Stop at the original position and cover both ears
+  later(()=>{
+    doll.classList.remove('running');
+    doll.classList.add('covering');
+    doll.style.transform =
+      'translateX(' + startX + 'px) rotateY(180deg)';
+    showText.textContent = 'Cover your ears, Nishah! 🙉❤️';
+  },10900);
+
+  // Rocket launches after she reaches her starting place
+  later(()=>{
+    showText.textContent = 'Here it comes! 🎆';
+    launchRocket(W * 0.72 + 17, H - 56);
+    startFireworksAfterFuse();
+  },13500);
+}
 </body>
 </html>
