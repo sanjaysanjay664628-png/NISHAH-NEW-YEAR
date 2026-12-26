@@ -149,7 +149,9 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  width:100%;
  height:100%;
  z-index:3;
- pointer-events:none;
+#nyShow{
+  pointer-events:auto;
+}
 }
 #nyStage{
  position:absolute;left:0;right:0;bottom:5vh;height:190px;
@@ -173,7 +175,7 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
   height:100%;
   object-fit:cover;
   object-position:60% 35%;
-  transform:scale(6.5);
+  transform:scale(7);
   transform-origin:60% 35%;
 }
 .nyHair{
@@ -758,6 +760,10 @@ lightbox.addEventListener('touchend',event=>{
  function startFireworksAfterFuse(){
   // The audio-time watcher below waits for the exact lyric cue at 00:28.
  }
+ continueBtn.addEventListener('click',()=>{
+  intro.style.display='none';
+  document.body.style.overflow='auto';
+});
  function beginDollSequence(){
   const startX = W * 0.05;
   const crackerX = W * 0.72;
