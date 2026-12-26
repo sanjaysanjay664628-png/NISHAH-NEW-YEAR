@@ -125,7 +125,7 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  border:3px solid #ffe0eb;overflow:hidden;background:#f3c8b9;
  box-shadow:0 0 18px #ff8eb8;
 }
-.nyHead img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.nyHead img{width:100%;height:100%;object-fit:cover;object-position:50% 5%;transform:scale(2.8);transform-origin:50% 8%}
 .nyHair{
  position:absolute;top:-4px;left:13px;width:65px;height:28px;
  border-radius:50% 50% 20% 20%;background:#211018;z-index:2;
@@ -137,10 +137,11 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);
  border-radius:12px 12px 5px 5px;
 }
-.nyArm{position:absolute;top:65px;width:11px;height:42px;border-radius:10px;background:#efb99e;transform-origin:top}
+.nyArm{position:absolute;top:65px;width:11px;height:50px;border-radius:10px;background:#efb99e;transform-origin:top}
 .nyArm.left{left:9px;transform:rotate(22deg)}
 .nyArm.right{right:8px;transform:rotate(-25deg);transition:transform .4s ease}
-#nyDoll.lighting .nyArm.right{transform:rotate(82deg)}
+#nyDoll.lighting .nyArm.right{transform:rotate(90deg)}
+#nyDoll.lighting .nyArm.right:after{content:'';position:absolute;right:-3px;bottom:-4px;width:15px;height:13px;border-radius:50%;background:#efb99e;box-shadow:0 0 8px #ffd38a}
 .nyLeg{position:absolute;top:113px;width:12px;height:34px;border-radius:9px;background:#efb99e;transform-origin:top}
 .nyLeg.left{left:31px}.nyLeg.right{left:52px}
 #nyDoll.walking .nyLeg.left{animation:nyLegA .34s infinite alternate}
@@ -179,7 +180,7 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
 @media(max-width:560px){
  .nyText{font-size:16px}
  #nyStage{bottom:8vh;height:170px}
- #nyDoll{transform:translateX(3vw) scale(.88);transform-origin:bottom left}
+ #nyDoll{transform-origin:bottom left}
  #nyCracker{left:72%;transform:scale(.9);transform-origin:bottom}
  #nyFuse{left:calc(72% + 10px)}
 }
@@ -664,9 +665,11 @@ lightbox.addEventListener('touchend',event=>{
  }
  function beginDollSequence(){
   doll.classList.add('walking');
-  const walkX=Math.max(45,Math.min(W*.72-110,W-145));
+  // Stop with the doll's reaching hand directly over the fuse, not beyond the cracker.
+  const crackerLeft=W*.72;
+  const walkX=Math.max(20,Math.min(W-100,crackerLeft-98));
   doll.style.transform='translateX('+walkX+'px)';
-  showText.textContent='Nishah is walking to light the cracker... ❤️';
+  showText.textContent='Nishah is walking right up to the cracker... ❤️';
   // Stop beside the cracker and pause for a full two seconds.
   later(()=>{
    doll.classList.remove('walking');
@@ -675,7 +678,7 @@ lightbox.addEventListener('touchend',event=>{
   // Reach out and visibly light the fuse after the two-second pause.
   later(()=>{
    doll.classList.add('lighting');
-   showText.textContent='Lighting the fuse... ✨';
+   showText.textContent='Nishah is reaching down to light the fuse... ✨';
   },4800);
   later(()=>{fuse.classList.add('lit');},5200);
   later(()=>{
