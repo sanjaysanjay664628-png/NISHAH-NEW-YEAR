@@ -434,6 +434,37 @@ footer{
  #nyCracker{left:72%;transform:scale(.9);transform-origin:bottom}
  #nyFuse{left:calc(72% + 10px)}
 }
+ 
+/* ROMANTIC SCROLL REVEAL */
+.section,
+.secret,
+footer{
+ opacity:0;
+ transform:translateY(28px);
+ transition:opacity .9s ease,transform .9s ease;
+}
+
+.section.love-visible,
+.secret.love-visible,
+footer.love-visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* PHOTO ROMANTIC GLOW */
+.photo{
+ transition:transform .4s ease,box-shadow .4s ease;
+}
+
+.photo:hover{
+ transform:translateY(-7px) scale(1.015) rotate(0deg);
+ box-shadow:0 18px 35px #b76c8840;
+}
+
+/* HEART GLOW */
+.heartline{
+ text-shadow:0 0 15px #e7a6b588;
+}
 </style>
 </head>
 
@@ -1042,4 +1073,38 @@ document.addEventListener('click',function(e){
 });
 </script>
 </body>
+ 
+<style>
+.ambientBloom{
+ position:fixed;
+ bottom:-45px;
+ z-index:5;
+ pointer-events:none;
+ opacity:.38;
+ font-size:25px;
+ animation:petalRise 8s linear forwards;
+}
+@keyframes petalRise{
+ 0%{transform:translateY(0) rotate(0deg) scale(.7);opacity:0}
+ 15%{opacity:.4}
+ 80%{opacity:.35}
+ 100%{transform:translateY(-110vh) rotate(240deg) scale(1.2);opacity:0}
+}
+</style>
+
+<script>
+(()=>{
+ const flowers=['🌸','🦋','🌷','🌹','💮'];
+ setInterval(()=>{
+  if(document.querySelectorAll('.ambientBloom').length>9)return;
+  const p=document.createElement('span');
+  p.className='ambientBloom';
+  p.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  p.style.left=(Math.random()*95)+'vw';
+  p.style.animationDuration=(7+Math.random()*5)+'s';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),12000);
+ },1800);
+})();
+</script>
 </html>
