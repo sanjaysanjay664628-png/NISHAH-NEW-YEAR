@@ -997,8 +997,7 @@ lightbox.addEventListener('touchend',event=>{
  function later(fn,delay){const t=setTimeout(fn,delay);showTimers.push(t);}
  function showNewYearMessage(){
   const now = new Date();
-  const isAnniversary =
-    now >= new Date('2027-01-11T00:00:00+05:30');
+  const isAnniversary = true;
 
   const heading = message.querySelector('h1');
   const byline = message.querySelector('.byline');
