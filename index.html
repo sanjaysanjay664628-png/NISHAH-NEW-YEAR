@@ -630,6 +630,15 @@ footer.love-visible{
   <p>January 11, 2025 gave us our beginning. Two years later, I still feel lucky that you chose me. Thank you for every conversation, every smile, every memory, and every bit of love you have given me.</p>
   <p>My promise is still the same: I want to keep loving you with care, patience, and all the affection you deserve. Here's to our story, and to all the chapters still waiting for us.</p>
   <p class="script">I love you, pondaati. Always. — Sanjay</p>
+  <div class="anniversary-kisses">
+  <h3>Our Little Kisses 💋❤️</h3>
+  <div class="kiss-gallery">
+    <img src="anniversary-1.png" alt="Our special memory">
+    <img src="anniversary-2.png" alt="Our special memory">
+    <img src="anniversary-3.png" alt="Our special memory">
+    <img src="anniversary-4.png" alt="Our special memory">
+  </div>
+</div>
  </div>
 </section>
 </main>
@@ -1592,6 +1601,44 @@ footer .toplink:hover{
 @keyframes foreverShine{
  0%,55%{transform:translateX(-100%)}
  100%{transform:translateX(100%)}
+}
+ /* ANNIVERSARY KISS PHOTO GALLERY */
+.anniversary-kisses{
+  margin-top:35px;
+  text-align:center;
+}
+
+.anniversary-kisses h3{
+  color:#914461;
+  font-family:"Palatino Linotype",Georgia,serif;
+  font-style:italic;
+  margin-bottom:22px;
+}
+
+.kiss-gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.kiss-gallery img{
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border:8px solid #fff;
+  border-bottom:18px solid #fff;
+  border-radius:8px;
+  box-shadow:0 8px 24px #54203920;
+  transition:transform .35s ease;
+}
+
+.kiss-gallery img:hover{
+  transform:scale(1.04) rotate(1deg);
+}
+
+@media(max-width:560px){
+  .kiss-gallery{gap:10px}
+  .kiss-gallery img{border-width:5px;border-bottom-width:13px}
 }
 </style>
 
