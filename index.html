@@ -1243,6 +1243,18 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  button.addEventListener('click',async()=>{
    if(song.paused){
      try{
+      const newYearSongOne = document.getElementById('nySongOne');
+const newYearSongTwo = document.getElementById('nySongTwo');
+
+if(newYearSongOne){
+  newYearSongOne.pause();
+  newYearSongOne.currentTime = 0;
+}
+
+if(newYearSongTwo){
+  newYearSongTwo.pause();
+  newYearSongTwo.currentTime = 0;
+}
        await song.play();
        button.textContent='⏸ Pause Our Song';
      }catch(error){
