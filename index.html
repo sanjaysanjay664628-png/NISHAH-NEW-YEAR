@@ -634,6 +634,17 @@ footer.love-visible{
 </section>
 </main>
 
+<section class="section forever" id="forever">
+  <div class="forever-card">
+    <div class="forever-hearts">♡ ✦ ♡</div>
+    <h2>Our Love, Forever</h2>
+    <p>If I could choose again,<br>
+    I'd still choose you.</p>
+    <div class="forever-sign">Forever yours, Sanjay ❤️</div>
+    <div class="forever-butterfly">🦋</div>
+  </div>
+</section>
+
 <footer>
  Made with love, just for Nishah. <span style="color:#b95f7c">♥</span><br>
  <a class="toplink" href="#top">Back to the beginning ↑</a>
@@ -1493,6 +1504,94 @@ footer .toplink:hover{
   font-size:1.55rem;
   letter-spacing:0;
  }
+}
+ 
+/* OUR LOVE FOREVER ENDING */
+.forever{
+ padding:80px 0 90px;
+ text-align:center;
+}
+
+.forever-card{
+ position:relative;
+ overflow:hidden;
+ padding:55px 22px;
+ border:1px solid #d9b47b;
+ border-radius:25px;
+ background:
+ radial-gradient(circle at top,#a45b7940,transparent 55%),
+ linear-gradient(145deg,#542039,#28101e);
+ color:#fff5f5;
+ box-shadow:0 20px 50px #54203925;
+}
+
+.forever-hearts{
+ color:#f0c6d4;
+ font-size:30px;
+ letter-spacing:12px;
+ margin-bottom:18px;
+}
+
+.forever-card h2{
+ color:#fff4f5;
+ font-style:italic;
+ font-size:clamp(2rem,7vw,3.2rem);
+}
+
+.forever-card p{
+ font-size:clamp(1.15rem,4vw,1.5rem);
+ line-height:2;
+ color:#f8dce5;
+ margin:25px 0;
+}
+
+.forever-sign{
+ color:#e8c58e;
+ font-style:italic;
+ font-size:1.1rem;
+}
+
+.forever-butterfly{
+ font-size:30px;
+ margin-top:25px;
+ animation:foreverFloat 3s ease-in-out infinite;
+}
+
+@keyframes foreverFloat{
+ 50%{transform:translateY(-12px) rotate(8deg)}
+}
+
+@media(max-width:560px){
+ .forever-card{padding:42px 17px}
+}
+ 
+/* FOREVER CARD MAGICAL GLOW */
+.forever-card:before{
+ content:"";
+ position:absolute;
+ inset:-50%;
+ background:linear-gradient(
+  120deg,
+  transparent 35%,
+  #ffffff12 48%,
+  transparent 60%
+ );
+ transform:translateX(-100%);
+ animation:foreverShine 6s ease-in-out infinite;
+ pointer-events:none;
+}
+
+.forever-card h2{
+ text-shadow:0 0 22px #f4c5d655;
+}
+
+.forever-hearts{
+ text-shadow:0 0 18px #f4c5d6;
+}
+
+@keyframes foreverShine{
+ 0%,55%{transform:translateX(-100%)}
+ 100%{transform:translateX(100%)}
 }
 </style>
 
