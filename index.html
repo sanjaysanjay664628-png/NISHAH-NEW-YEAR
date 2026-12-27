@@ -294,6 +294,10 @@ footer{
 #nyDolls.covering img{
   animation:coupleCover .8s ease-in-out infinite alternate;
 }
+/* Both look toward the cracker/fireworks together after returning */
+#nyDolls.watching img{
+  animation:coupleWatch 1.1s ease-in-out infinite alternate;
+}
 @keyframes coupleWalk{
   from{transform:translateY(0) rotate(0deg)}
   to{transform:translateY(-3px) rotate(-.6deg)}
@@ -309,6 +313,10 @@ footer{
 @keyframes coupleCover{
   from{transform:translateY(0) scale(1)}
   to{transform:translateY(2px) scale(.985)}
+}
+@keyframes coupleWatch{
+  from{transform:translateY(0) rotate(0deg) scale(1)}
+  to{transform:translateY(-3px) rotate(-1deg) scale(1.015)}
 }
 
 #nyCracker.lit{
@@ -1018,15 +1026,16 @@ lightbox.addEventListener('touchend',event=>{
     showText.textContent = 'Run together! 🙈❤️';
   },8300);
 
-  // Stop and watch the fireworks
+  // Stop together, turn back toward the cracker, and watch the fireworks.
+  // The shared couple image turns as one, so both face the same direction at once.
   later(()=>{
-    dolls.classList.remove('running');
-    dolls.classList.add('covering');
+    dolls.classList.remove('running','covering');
+    dolls.classList.add('watching');
 
-    dolls.style.transform =
-      'translateX(' + startX + 'px) rotateY(180deg)';
+    dolls.style.transition = 'transform .65s ease-out';
+    dolls.style.transform = 'translateX(' + startX + 'px) rotateY(0deg)';
 
-    showText.textContent = 'Together, watching our beautiful sky! ❤️';
+    showText.textContent = 'Together, watching our beautiful fireworks! ❤️';
   },10900);
 
   // Keep the existing fireworks timing
