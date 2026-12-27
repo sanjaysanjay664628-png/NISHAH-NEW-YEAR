@@ -263,17 +263,50 @@ footer{
 #nyStage{
  position:absolute;left:0;right:0;bottom:5vh;height:190px;
 }
-#nyDoll{
- position:absolute;left:0;bottom:8px;width:88px;height:155px;
- transform:translateX(5vw);transition:transform 2.8s ease-in-out;
- scale:1.12;
- transform-origin:bottom center;
- filter:drop-shadow(0 5px 9px #0008);
+/* SANJAY & NISHAH AVATAR COUPLE */
+#nyDolls{
+  position:absolute;
+  left:0;
+  bottom:8px;
+  display:flex;
+  align-items:flex-end;
+  gap:5px;
+  transform:translateX(5vw);
+  transform-origin:bottom left;
+  transition:transform 4.5s linear;
+  filter:drop-shadow(0 5px 9px #0008);
 }
-#nyDoll.walking{animation:nyWalk .34s infinite alternate}
-#nyDoll.running{transition-duration:1.05s;animation:nyRun .16s infinite alternate}
-@keyframes nyWalk{to{margin-bottom:5px}}
-@keyframes nyRun{to{margin-bottom:12px}}
+
+.coupleDoll{
+  width:76px;
+  height:125px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+
+.coupleDoll img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:bottom center;
+}
+
+#nyDolls.walking .coupleDoll{
+  animation:coupleWalk .34s infinite alternate;
+}
+
+#nyDolls.running .coupleDoll{
+  animation:coupleRun .16s infinite alternate;
+}
+
+@keyframes coupleWalk{
+  to{transform:translateY(-5px)}
+}
+
+@keyframes coupleRun{
+  to{transform:translateY(-12px)}
+}
 .nyHead{
  position:absolute;top:0;left:17px;width:48px;height:48px;border-radius:50%;
  border:none;overflow:hidden;background:#f3c8b9;
@@ -714,20 +747,26 @@ footer.love-visible{
    <p style="font-size:12px;color:#e7a6b5;margin-top:20px">Tap to begin your surprise 🎆</p>
   </div>
 
-  <div id="nyShow">
-   <p id="nyShowText">Nishah is getting ready to light up the sky... ❤️</p>
-   <div id="nyStage">
-    <div id="nyDoll" aria-label="Nishah realistic animated doll">
-     <div class="nyHair"></div>
-     <div class="nyHead"><img src="photos/nishah.jpeg" alt="Nishah's face"></div>
-     <div class="nyDress"></div>
-     <div class="nyArm left"></div><div class="nyArm right"></div>
-     <div class="nyLeg left"></div><div class="nyLeg right"></div>
+ <div id="nyShow">
+  <p id="nyShowText">Sanjay & Nishah are getting ready... ❤️</p>
+
+  <div id="nyStage">
+
+    <div id="nyDolls">
+      <div id="sanjayDoll" class="coupleDoll">
+        <img src="photos/sanjay-avatar.jpeg" alt="Sanjay avatar">
+      </div>
+
+      <div id="nishahDoll" class="coupleDoll">
+        <img src="photos/nishah-avatar.jpeg" alt="Nishah avatar">
+      </div>
     </div>
+
     <div id="nyCracker" aria-label="Firecracker"></div>
     <div id="nyFuse">✨</div>
-   </div>
+
   </div>
+</div>
 
   <div id="nyMessage">
    <div style="font-size:45px">🎆❤️🎆</div>
@@ -1043,59 +1082,67 @@ lightbox.addEventListener('touchend',event=>{
   document.body.style.overflow='auto';
 });
  function beginDollSequence(){
+  const dolls = document.getElementById('nyDolls');
+
   const startX = W * 0.05;
   const crackerX = W * 0.72;
-  const stopX = crackerX - 98;
+  const stopX = crackerX - 165;
 
-  doll.classList.add('walking');
-  doll.style.transform = 'translateX(' + startX + 'px)';
-  showText.textContent = 'Nishah is walking towards the cracker... ❤️';
+  // Both avatars start together
+  dolls.classList.add('walking');
+  dolls.style.transform = 'translateX(' + startX + 'px)';
 
-  // Slow walk towards the cracker
+  showText.textContent = 'Sanjay & Nishah are walking together... ❤️';
+
+  // Walk slowly towards the cracker
   later(()=>{
-    doll.style.transition = 'transform 4.5s linear';
-    doll.style.transform = 'translateX(' + stopX + 'px)';
+    dolls.style.transition = 'transform 4.5s linear';
+    dolls.style.transform = 'translateX(' + stopX + 'px)';
   },100);
 
   // Stop near the cracker
   later(()=>{
-    doll.classList.remove('walking');
-    showText.textContent = 'Just a second... ❤️';
+    dolls.classList.remove('walking');
+    showText.textContent = 'Lighting our special cracker together... ❤️';
   },4600);
 
-  // Wait for 2 seconds, then reach towards the fuse
+  // Wait together for 2 seconds
   later(()=>{
-    doll.classList.add('lighting');
-    showText.textContent = 'Lighting the cracker... ✨';
+    dolls.classList.add('lighting');
+    showText.textContent = 'Together, lighting up our sky... ✨';
   },6600);
 
   // Light the fuse
   later(()=>{
     fuse.classList.add('lit');
     document.getElementById('nyCracker').classList.add('lit');
-    showText.textContent = 'The fuse is burning! 🔥';
+    showText.textContent = 'Our little celebration begins! 🔥';
   },7200);
 
-  // Turn around and run back to the starting position
+  // Both turn and run back
   later(()=>{
-    doll.classList.remove('lighting');
-    doll.classList.add('running');
-    doll.style.transition = 'transform 2.5s ease-in';
-    doll.style.transform =
+    dolls.classList.remove('lighting');
+    dolls.classList.add('running');
+
+    dolls.style.transition = 'transform 2.5s ease-in';
+    dolls.style.transform =
       'translateX(' + startX + 'px) rotateY(180deg)';
-    showText.textContent = 'Run Nishah, run! 🙈';
+
+    showText.textContent = 'Run together! 🙈❤️';
   },8300);
 
-  // Stop at the original position and cover both ears
+  // Stop and watch the fireworks
   later(()=>{
-    doll.classList.remove('running');
-    doll.classList.add('covering');
-    doll.style.transform =
+    dolls.classList.remove('running');
+    dolls.classList.add('covering');
+
+    dolls.style.transform =
       'translateX(' + startX + 'px) rotateY(180deg)';
-    showText.textContent = 'Cover your ears, Nishah! 🙉❤️';
+
+    showText.textContent = 'Together, watching our beautiful sky! ❤️';
   },10900);
 
-  // Rocket launches after she reaches her starting place
+  // Keep the existing fireworks timing
   later(()=>{
     showText.textContent = 'Here it comes! 🎆';
     startFireworksAfterFuse();
