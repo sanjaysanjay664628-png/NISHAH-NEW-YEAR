@@ -261,67 +261,54 @@ footer{
 #nyStage{
  position:absolute;left:0;right:0;bottom:5vh;height:190px;
 }
-/* SANJAY & NISHAH AVATAR COUPLE */
+/* ONE CONNECTED SANJAY & NISHAH COUPLE AVATAR */
 #nyDolls{
   position:absolute;
   left:0;
   bottom:8px;
-  display:flex;
-  align-items:flex-end;
-  gap:5px;
+  display:block;
   transform:translateX(5vw);
   transform-origin:bottom left;
   transition:transform 4.5s linear;
   filter:drop-shadow(0 5px 9px #0008);
 }
-
-.coupleDoll{
-  width:76px;
-  height:125px;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-}
-
-.coupleDoll img{
-  width:100%;
-  height:100%;
+#nyDolls img{
+  display:block;
+  height:180px;
+  width:auto;
+  max-width:42vw;
   object-fit:contain;
   object-position:bottom center;
+  user-select:none;
+  -webkit-user-drag:none;
 }
-
-#nyDolls.walking .coupleDoll{
-  animation:coupleWalk .34s infinite alternate;
+#nyDolls.walking img{
+  animation:coupleWalk .58s ease-in-out infinite alternate;
 }
-
-#nyDolls.running .coupleDoll{
-  animation:coupleRun .16s infinite alternate;
+#nyDolls.running img{
+  animation:coupleRun .24s ease-in-out infinite alternate;
 }
-
+#nyDolls.lighting img{
+  animation:coupleLight .65s ease-in-out infinite alternate;
+}
+#nyDolls.covering img{
+  animation:coupleCover .8s ease-in-out infinite alternate;
+}
 @keyframes coupleWalk{
-  to{transform:translateY(-5px)}
+  from{transform:translateY(0) rotate(0deg)}
+  to{transform:translateY(-3px) rotate(-.6deg)}
 }
-
 @keyframes coupleRun{
-  to{transform:translateY(-12px)}
+  from{transform:translateY(0) rotate(-1deg)}
+  to{transform:translateY(-7px) rotate(1deg)}
 }
-/* COUPLE AVATAR ACTIONS */
-#nyDolls.lighting .coupleDoll{
- animation:coupleLight .55s ease-in-out infinite alternate;
-}
-
-#nyDolls.covering .coupleDoll{
- animation:coupleCover .7s ease-in-out infinite alternate;
-}
-
 @keyframes coupleLight{
- from{transform:translateY(0) rotate(0deg)}
- to{transform:translateY(-5px) rotate(-3deg)}
+  from{transform:translateY(0) rotate(0deg)}
+  to{transform:translateY(-3px) rotate(-1deg)}
 }
-
 @keyframes coupleCover{
- from{transform:translateY(0) scale(1)}
- to{transform:translateY(3px) scale(.96)}
+  from{transform:translateY(0) scale(1)}
+  to{transform:translateY(2px) scale(.985)}
 }
 
 #nyCracker.lit{
@@ -657,14 +644,9 @@ footer.love-visible{
 
   <div id="nyStage">
 
-    <div id="nyDolls">
-      <div id="sanjayDoll" class="coupleDoll">
-        <img src="photos/sanjay-avatar.jpeg" alt="Sanjay avatar" draggable="false">
-      </div>
-
-      <div id="nishahDoll" class="coupleDoll">
-        <img src="photos/nishah-avatar.jpeg" alt="Nishah avatar" draggable="false">
-      </div>
+    <div id="nyDolls" aria-label="Sanjay and Nishah walking together">
+      <img src="photos/sanjay-nishah-couple.png"
+           alt="Sanjay and Nishah holding hands" draggable="false">
     </div>
 
     <div id="nyCracker" aria-label="Firecracker"></div>
@@ -990,7 +972,8 @@ lightbox.addEventListener('touchend',event=>{
 
   const startX = W * 0.05;
   const crackerX = W * 0.72;
-  const stopX = crackerX - 165;
+  const coupleWidth = window.matchMedia('(max-width: 560px)').matches ? 150 : 168;
+  const stopX = crackerX - coupleWidth - 12;
 
   // Both avatars start together
   dolls.classList.add('walking');
