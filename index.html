@@ -184,19 +184,39 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
  clip-path:polygon(0 0,100% 0,92% 75%,75% 45%,60% 90%,40% 55%,20% 100%,8% 65%);
 }
 .nyDress{
- position:absolute;top:57px;left:13px;width:66px;height:64px;
- background:linear-gradient(145deg,#ffb6cf,#a83d70);
- clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);
- border-radius:12px 12px 5px 5px;
+ position:absolute;
+ top:55px;
+ left:10px;
+ width:72px;
+ height:76px;
+ background:linear-gradient(145deg,#f9c6d8 0%,#e98bad 55%,#a83d70 100%);
+ border-radius:22px 22px 12px 12px;
+ clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);
+ box-shadow:0 5px 12px #0003;
 }
-.nyArm{position:absolute;top:65px;width:11px;height:50px;border-radius:10px;background:#efb99e;transform-origin:top}
-.nyArm.left{left:9px;transform:rotate(22deg)}
+.nyArm{
+ position:absolute;
+ top:62px;
+ width:13px;
+ height:53px;
+ border-radius:12px;
+ background:linear-gradient(90deg,#d99b83,#f5c8b3,#e6aa91);
+ transform-origin:top center;
+ box-shadow:1px 2px 4px #0002;
+}
+.nyArm.left{
+ left:7px;
+ transform:rotate(18deg);
+}
 .nyArm.right{
- right:8px;
+ right:7px;
  top:45px;
  transform:rotate(-25deg);
  transform-origin:top center;
  transition:transform .4s ease;
+}
+#nyDoll.lighting .nyArm.right{
+ transform:rotate(-65deg);
 }
 
 #nyDoll.lighting .nyArm.right{
@@ -239,8 +259,32 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
 }
 #nyDoll.lighting .nyArm.right{transform:rotate(90deg)}
 #nyDoll.lighting .nyArm.right:after{content:'';position:absolute;right:-3px;bottom:-4px;width:15px;height:13px;border-radius:50%;background:#efb99e;box-shadow:0 0 8px #ffd38a}
-.nyLeg{position:absolute;top:113px;width:12px;height:34px;border-radius:9px;background:#efb99e;transform-origin:top}
-.nyLeg.left{left:31px}.nyLeg.right{left:52px}
+#nyDoll.lighting .nyArm.right{
+ transform:rotate(90deg);
+}
+#nyDoll.lighting .nyArm.right:after{
+ content:'';
+ position:absolute;
+ right:-3px;
+ bottom:-4px;
+ width:15px;
+ height:13px;
+ border-radius:50%;
+ background:#efb99e;
+ box-shadow:0 0 8px #ffd38a;
+}
+.nyLeg{
+ position:absolute;
+ top:119px;
+ width:14px;
+ height:35px;
+ border-radius:12px 12px 9px 9px;
+ background:linear-gradient(90deg,#d99b83,#f5c8b3,#e6aa91);
+ transform-origin:top center;
+ box-shadow:1px 2px 4px #0002;
+}
+.nyLeg.left{left:29px}
+.nyLeg.right{left:51px}
 #nyDoll.walking .nyLeg.left{animation:nyLegA .34s infinite alternate}
 #nyDoll.walking .nyLeg.right{animation:nyLegB .34s infinite alternate}
 #nyDoll.running .nyLeg.left{animation:nyLegA .16s infinite alternate}
@@ -483,7 +527,7 @@ footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
   <div id="nyShow">
    <p id="nyShowText">Nishah is getting ready to light up the sky... ❤️</p>
    <div id="nyStage">
-    <div id="nyDoll" aria-label="Nishah cartoon doll">
+    <div id="nyDoll" aria-label="Nishah realistic animated doll">
      <div class="nyHair"></div>
      <div class="nyHead"><img src="photos/nishah.jpeg" alt="Nishah's face"></div>
      <div class="nyDress"></div>
