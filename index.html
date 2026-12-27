@@ -1086,6 +1086,41 @@ const loveObserver = new IntersectionObserver(entries=>{
 document.querySelectorAll('.section,.secret,footer')
 .forEach(el=>loveObserver.observe(el));
 </script>
+ 
+<style>
+@media (hover:hover) and (pointer:fine){
+ .cursor-love{
+  position:fixed;
+  z-index:99999;
+  pointer-events:none;
+  font-size:15px;
+  animation:cursorFloat .8s ease-out forwards;
+ }
+}
+@keyframes cursorFloat{
+ to{
+  opacity:0;
+  transform:translateY(-24px) scale(1.7) rotate(25deg);
+ }
+}
+</style>
+
+<script>
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ let last=0;
+ document.addEventListener('mousemove',e=>{
+  if(Date.now()-last<90)return;
+  last=Date.now();
+  const heart=document.createElement('span');
+  heart.className='cursor-love';
+  heart.textContent=Math.random()>.5?'♡':'✨';
+  heart.style.left=e.clientX+'px';
+  heart.style.top=e.clientY+'px';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),850);
+ });
+}
+</script>
 </body>
  
 <style>
@@ -1103,6 +1138,153 @@ document.querySelectorAll('.section,.secret,footer')
  15%{opacity:.4}
  80%{opacity:.35}
  100%{transform:translateY(-110vh) rotate(240deg) scale(1.2);opacity:0}
+}
+ 
+/* LUXURY MEMORY GALLERY */
+.gallery{
+ gap:24px 18px;
+ padding:12px 4px;
+}
+
+.photo{
+ position:relative;
+ background:linear-gradient(145deg,#fff,#fff8f8);
+ padding:11px 11px 20px;
+ border:1px solid #e8c9d3;
+ border-radius:5px;
+ box-shadow:0 12px 30px #63304718;
+ overflow:hidden;
+}
+
+.photo img{
+ border-radius:3px;
+ transition:transform .6s ease,filter .6s ease;
+}
+
+.photo:hover img{
+ transform:scale(1.035);
+ filter:saturate(1.08);
+}
+
+.photo small{
+ font-family:"Palatino Linotype",Georgia,serif;
+ font-size:14px;
+ letter-spacing:.5px;
+ color:#8b405f;
+ padding-top:14px;
+}
+
+.photo:after{
+ content:"♡";
+ position:absolute;
+ top:17px;
+ right:17px;
+ color:#fff;
+ font-size:22px;
+ text-shadow:0 1px 8px #57223c;
+ opacity:.9;
+ pointer-events:none;
+}
+
+.gallery{
+ position:relative;
+}
+
+.gallery:before{
+ content:"✦  OUR LITTLE MEMORIES  ✦";
+ display:block;
+ grid-column:1/-1;
+ text-align:center;
+ color:#bd8c9e;
+ font:10px Arial,sans-serif;
+ letter-spacing:3px;
+ padding:8px 0;
+}
+
+@media(max-width:560px){
+ .gallery{gap:18px 12px}
+ .photo{padding:8px 8px 15px}
+ .photo small{font-size:12px}
+}
+ 
+/* LUXURY LOVE LETTER */
+.letter{
+ position:relative;
+ background:
+ linear-gradient(#fffdf8,#fff8f4);
+ border:1px solid #e7c5ce;
+ border-radius:5px 18px 5px 18px;
+ padding:35px 28px;
+ box-shadow:0 15px 38px #54203914;
+ line-height:2;
+ font-family:"Palatino Linotype",Georgia,serif;
+ color:#654052;
+}
+
+.letter:before{
+ content:"♡";
+ display:block;
+ text-align:center;
+ color:#c58b9e;
+ font-size:30px;
+ margin-bottom:14px;
+}
+
+.letter p{
+ line-height:2;
+ margin-bottom:20px;
+}
+
+.letter p:last-child{
+ color:#a15b77;
+ font-style:italic;
+}
+
+@media(max-width:560px){
+ .letter{padding:25px 19px}
+}
+ 
+/* ROMANTIC LOVE TIMELINE */
+.timeline{
+ border-left:2px solid #d9a9b8;
+ margin:25px 0 0 15px;
+ padding-left:27px;
+}
+
+.event{
+ position:relative;
+ padding:18px 20px 22px;
+ margin-bottom:16px;
+ background:linear-gradient(135deg,#fffefa,#fff4f6);
+ border:1px solid #efd8df;
+ border-radius:5px 18px 18px 18px;
+ box-shadow:0 8px 22px #6b304510;
+ transition:transform .3s ease,box-shadow .3s ease;
+}
+
+.event:hover{
+ transform:translateX(5px);
+ box-shadow:0 12px 28px #6b30451c;
+}
+
+.event:before{
+ content:"♥";
+ position:absolute;
+ left:-39px;
+ top:17px;
+ color:#b95f7c;
+ background:#fffaf6;
+ padding:3px;
+ font-size:17px;
+}
+
+.event b{
+ color:#914461;
+ letter-spacing:.4px;
+}
+
+@media(max-width:560px){
+ .event{padding:15px 14px}
 }
 </style>
 
