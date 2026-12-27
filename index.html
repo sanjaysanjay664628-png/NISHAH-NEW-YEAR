@@ -996,10 +996,27 @@ lightbox.addEventListener('touchend',event=>{
  }
  function later(fn,delay){const t=setTimeout(fn,delay);showTimers.push(t);}
  function showNewYearMessage(){
-  // This cue is tied to the song's 00:28 point after the click.
+  const now = new Date();
+  const isAnniversary =
+    now >= new Date('2027-01-11T00:00:00+05:30');
+
+  const heading = message.querySelector('h1');
+  const byline = message.querySelector('.byline');
+  const text = message.querySelector('.nyText');
+
+  if(isAnniversary){
+    heading.innerHTML = 'HAPPY 2ND ANNIVERSARY<br>NISHAHHH ❤️';
+    byline.textContent = 'FOREVER YOURS, SANJAY';
+    text.textContent = 'Two years of love, and forever to go. ❤️';
+  }else{
+    heading.innerHTML = 'HAPPYYY NEW YEAR<br>NISHAHHH ❤️';
+    byline.textContent = 'BY SANJAY';
+    text.textContent = 'Every new year is more beautiful with you.';
+  }
+
   message.style.display='flex';
   continueBtn.style.display='none';
- }
+}
  function stopFireworks(){
   if(launchTimer){clearInterval(launchTimer);launchTimer=null;}
   // Final heart-shaped burst; the message stays visible while fireworks finish.
