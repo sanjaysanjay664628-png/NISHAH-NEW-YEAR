@@ -744,27 +744,53 @@ const lightbox=document.getElementById('photoLightbox');
 const lightboxImage=document.getElementById('lightboxImage');
 const lightboxCount=document.getElementById('lightboxCount');
 let activePhoto=0,touchStartX=0,touchStartY=0,lastFocusedPhoto=null;
+let viewingKissPhotos=false;
+
+const kissPhotoImages=[...document.querySelectorAll('.kiss-gallery img')];
 
 function showPhoto(index){
- activePhoto=(index+photoButtons.length)%photoButtons.length;
- const source=photoButtons[activePhoto].querySelector('img');
+ const photos=viewingKissPhotos
+  ?kissPhotoImages
+  :photoButtons.map(button=>button.querySelector('img'));
+
+ activePhoto=(index+photos.length)%photos.length;
+ const source=photos[activePhoto];
+
  lightboxImage.src=source.src;
  lightboxImage.alt=source.alt;
- lightboxCount.textContent=`${activePhoto+1} / ${photoButtons.length}`;
+ lightboxCount.textContent=`${activePhoto+1} / ${photos.length}`;
 }
+
 function openPhoto(index){
+ viewingKissPhotos=false;
  lastFocusedPhoto=document.activeElement;
  showPhoto(index);
  lightbox.classList.add('open');
  document.body.style.overflow='hidden';
  lightbox.querySelector('.lightbox-close').focus();
 }
+
 function closePhoto(){
  lightbox.classList.remove('open');
  document.body.style.overflow='';
  if(lastFocusedPhoto)lastFocusedPhoto.focus();
 }
-photoButtons.forEach((button,index)=>button.addEventListener('click',()=>openPhoto(index)));
+
+photoButtons.forEach((button,index)=>{
+ button.addEventListener('click',()=>openPhoto(index));
+});
+
+kissPhotoImages.forEach((img,index)=>{
+ img.style.cursor='zoom-in';
+ img.addEventListener('click',()=>{
+  viewingKissPhotos=true;
+  lastFocusedPhoto=img;
+  showPhoto(index);
+  lightbox.classList.add('open');
+  document.body.style.overflow='hidden';
+  lightbox.querySelector('.lightbox-close').focus();
+ });
+});
 lightbox.querySelector('.lightbox-close').addEventListener('click',closePhoto);
 lightbox.querySelector('.lightbox-prev').addEventListener('click',()=>showPhoto(activePhoto-1));
 lightbox.querySelector('.lightbox-next').addEventListener('click',()=>showPhoto(activePhoto+1));
