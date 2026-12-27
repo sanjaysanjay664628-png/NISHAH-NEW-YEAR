@@ -256,9 +256,7 @@ footer{
  width:100%;
  height:100%;
  z-index:3;
-#nyShow{
-  pointer-events:auto;
-}
+ pointer-events:auto;
 }
 #nyStage{
  position:absolute;left:0;right:0;bottom:5vh;height:190px;
@@ -307,86 +305,25 @@ footer{
 @keyframes coupleRun{
   to{transform:translateY(-12px)}
 }
-.nyHead{
- position:absolute;top:0;left:17px;width:48px;height:48px;border-radius:50%;
- border:none;overflow:hidden;background:#f3c8b9;
- box-shadow:0 0 18px #ff8eb8;
-}
-.nyHead img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:60% 37%;
-  transform:scale(10);
-  transform-origin:60% 37%;
-}
-.nyHair{
- position:absolute;top:-4px;left:13px;width:65px;height:28px;
- border-radius:50% 50% 20% 20%;background:transparent;z-index:2;
- clip-path:polygon(0 0,100% 0,92% 75%,75% 45%,60% 90%,40% 55%,20% 100%,8% 65%);
-}
-.nyDress{
- position:absolute;
- top:55px;
- left:10px;
- width:72px;
- height:76px;
- background:linear-gradient(145deg,#f9c6d8 0%,#e98bad 55%,#a83d70 100%);
- border-radius:22px 22px 12px 12px;
- clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);
- box-shadow:0 5px 12px #0003;
-}
-.nyArm{
- position:absolute;
- top:62px;
- width:13px;
- height:53px;
- border-radius:12px;
- background:linear-gradient(90deg,#d99b83,#f5c8b3,#e6aa91);
- transform-origin:top center;
- box-shadow:1px 2px 4px #0002;
-}
-.nyArm.left{
- left:7px;
- transform:rotate(18deg);
-}
-.nyArm.right{
- right:7px;
- top:45px;
- transform:rotate(-25deg);
- transform-origin:top center;
- transition:transform .4s ease;
-}
-#nyDoll.lighting .nyArm.right{
- transform:rotate(-65deg);
+/* COUPLE AVATAR ACTIONS */
+#nyDolls.lighting .coupleDoll{
+ animation:coupleLight .55s ease-in-out infinite alternate;
 }
 
-#nyDoll.lighting .nyArm.right{
- transform:rotate(-65deg);
+#nyDolls.covering .coupleDoll{
+ animation:coupleCover .7s ease-in-out infinite alternate;
 }
 
-#nyDoll.lighting .nyArm.right:after{
- content:'';
- position:absolute;
- right:-3px;
- bottom:-4px;
- width:15px;
- height:13px;
- border-radius:50%;
- background:#efb99e;
- box-shadow:0 0 12px #ffd38a;
-}
-#nyDoll.covering .nyArm.left{
-  top:52px;
-  transform:rotate(150deg);
-  transition:transform .5s ease;
+@keyframes coupleLight{
+ from{transform:translateY(0) rotate(0deg)}
+ to{transform:translateY(-5px) rotate(-3deg)}
 }
 
-#nyDoll.covering .nyArm.right{
-  top:52px;
-  transform:rotate(-150deg);
-  transition:transform .5s ease;
+@keyframes coupleCover{
+ from{transform:translateY(0) scale(1)}
+ to{transform:translateY(3px) scale(.96)}
 }
+
 #nyCracker.lit{
  box-shadow:0 0 30px #ffad57,0 0 45px #ff493f;
  animation:nySpark .15s infinite alternate;
@@ -399,40 +336,6 @@ footer{
  left:8px;
  font-size:21px;
 }
-#nyDoll.lighting .nyArm.right{transform:rotate(90deg)}
-#nyDoll.lighting .nyArm.right:after{content:'';position:absolute;right:-3px;bottom:-4px;width:15px;height:13px;border-radius:50%;background:#efb99e;box-shadow:0 0 8px #ffd38a}
-#nyDoll.lighting .nyArm.right{
- transform:rotate(90deg);
-}
-#nyDoll.lighting .nyArm.right:after{
- content:'';
- position:absolute;
- right:-3px;
- bottom:-4px;
- width:15px;
- height:13px;
- border-radius:50%;
- background:#efb99e;
- box-shadow:0 0 8px #ffd38a;
-}
-.nyLeg{
- position:absolute;
- top:119px;
- width:14px;
- height:35px;
- border-radius:12px 12px 9px 9px;
- background:linear-gradient(90deg,#d99b83,#f5c8b3,#e6aa91);
- transform-origin:top center;
- box-shadow:1px 2px 4px #0002;
-}
-.nyLeg.left{left:29px}
-.nyLeg.right{left:51px}
-#nyDoll.walking .nyLeg.left{animation:nyLegA .34s infinite alternate}
-#nyDoll.walking .nyLeg.right{animation:nyLegB .34s infinite alternate}
-#nyDoll.running .nyLeg.left{animation:nyLegA .16s infinite alternate}
-#nyDoll.running .nyLeg.right{animation:nyLegB .16s infinite alternate}
-@keyframes nyLegA{to{transform:rotate(28deg)}}
-@keyframes nyLegB{to{transform:rotate(-28deg)}}
 #nyCracker{
  position:absolute;left:72%;bottom:8px;width:34px;height:48px;
  border-radius:7px 7px 3px 3px;
@@ -463,7 +366,9 @@ footer{
 @media(max-width:560px){
  .nyText{font-size:16px}
  #nyStage{bottom:8vh;height:170px}
- #nyDoll{transform-origin:bottom left}
+ #nyDolls{transform-origin:bottom left}
+ .coupleDoll{width:62px;height:105px}
+ #nyDolls{gap:2px}
  #nyCracker{left:72%;transform:scale(.9);transform-origin:bottom}
  #nyFuse{left:calc(72% + 10px)}
 }
@@ -754,11 +659,11 @@ footer.love-visible{
 
     <div id="nyDolls">
       <div id="sanjayDoll" class="coupleDoll">
-        <img src="photos/sanjay-avatar.jpeg" alt="Sanjay avatar">
+        <img src="photos/sanjay-avatar.jpeg" alt="Sanjay avatar" draggable="false">
       </div>
 
       <div id="nishahDoll" class="coupleDoll">
-        <img src="photos/nishah-avatar.jpeg" alt="Nishah avatar">
+        <img src="photos/nishah-avatar.jpeg" alt="Nishah avatar" draggable="false">
       </div>
     </div>
 
@@ -891,7 +796,7 @@ lightbox.addEventListener('touchend',event=>{
  const message=document.getElementById('nyMessage');
  const startBtn=document.getElementById('nyStart');
  const continueBtn=document.getElementById('nyContinue');
- const doll=document.getElementById('nyDoll');
+ const dolls=document.getElementById('nyDolls');
  const fuse=document.getElementById('nyFuse');
  const showText=document.getElementById('nyShowText');
  const songOne=document.getElementById('nySongOne');
@@ -1082,7 +987,6 @@ lightbox.addEventListener('touchend',event=>{
   document.body.style.overflow='auto';
 });
  function beginDollSequence(){
-  const dolls = document.getElementById('nyDolls');
 
   const startX = W * 0.05;
   const crackerX = W * 0.72;
@@ -1335,8 +1239,6 @@ if(newYearSongTwo){
  });
 })();
 </script>
-</body>
- 
 <style>
 .ambientBloom{
  position:fixed;
@@ -1996,4 +1898,5 @@ footer .toplink:hover{
  },1800);
 })();
 </script>
+</body>
 </html>
