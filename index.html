@@ -1072,6 +1072,20 @@ document.addEventListener('click',function(e){
  }
 });
 </script>
+ 
+<script>
+const loveObserver = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('love-visible');
+   loveObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll('.section,.secret,footer')
+.forEach(el=>loveObserver.observe(el));
+</script>
 </body>
  
 <style>
