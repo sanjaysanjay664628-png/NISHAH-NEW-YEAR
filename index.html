@@ -69,6 +69,61 @@ main{max-width:850px;margin:auto;padding:0 20px 70px}
 .count{font:clamp(1.7rem,7vw,3rem) Arial,sans-serif;letter-spacing:.04em;color:#f3c6d1;margin:22px 0}
 .locked{border:1px solid #b76c88;border-radius:15px;padding:18px;margin-top:20px;background:#ffffff0b}
 .hidden-letter{display:none;text-align:left;margin-top:22px;background:#fff7f2;color:var(--ink);padding:23px;border-radius:15px}
+ /* LOVE LETTER ENVELOPE */
+.love-envelope{
+  text-align:center;
+  margin:28px auto;
+  color:#986a7b;
+}
+
+.envelope{
+  position:relative;
+  width:180px;
+  height:115px;
+  margin:0 auto;
+  background:#e8b8c5;
+  border-radius:5px;
+  box-shadow:0 10px 25px #63304725;
+}
+
+.envelope-flap{
+  position:absolute;
+  inset:0;
+  background:#d995aa;
+  clip-path:polygon(0 0,100% 0,50% 65%);
+  transform-origin:top;
+  z-index:3;
+}
+
+.envelope-letter{
+  position:absolute;
+  left:15px;
+  right:15px;
+  top:12px;
+  height:85px;
+  padding-top:20px;
+  box-sizing:border-box;
+  background:#fff7f2;
+  color:#8d4562;
+  font-size:13px;
+  border-radius:4px;
+  z-index:2;
+}
+
+.envelope-heart{
+  position:absolute;
+  z-index:4;
+  left:0;
+  right:0;
+  top:42px;
+  font-size:27px;
+}
+
+.love-envelope p{
+  margin-top:15px;
+  font-size:13px;
+  letter-spacing:1px;
+}
 footer{text-align:center;padding:38px 15px 50px;color:#986a7b;font-size:.9rem}
 .toplink{display:inline-block;margin-top:20px;color:#8d3d5b}
 
@@ -624,6 +679,16 @@ body{
  <p>Our special day deserves one more surprise.<br>This little corner is waiting for our anniversary.</p>
  <div class="count" id="countdown">Loading…</div>
  <div class="locked" id="locked">🔐 This surprise unlocks at midnight on January 11, 2027 (IST).</div>
+ <div class="love-envelope" id="loveEnvelope">
+  <div class="envelope">
+    <div class="envelope-flap"></div>
+    <div class="envelope-letter">
+      💌 A little letter for you
+    </div>
+    <div class="envelope-heart">❤️</div>
+  </div>
+  <p>Open this little letter, my love…</p>
+</div>
  <div class="hidden-letter" id="reveal">
   <h3>Happy 2nd Anniversary, my Nishahhh ❤️</h3>
   <p>January 11, 2025 gave us our beginning. Two years later, I still feel lucky that you chose me. Thank you for every conversation, every smile, every memory, and every bit of love you have given me.</p>
@@ -2246,6 +2311,57 @@ footer .toplink:hover{
     transform:translateY(-75vh) rotate(180deg) scale(1.2);
   }
 }
+ /* AUTOMATIC ANNIVERSARY ENVELOPE OPENING */
+#reveal.anniversary-unlocked:not(.letter-ready){
+  visibility:hidden;
+  opacity:0;
+  animation:none;
+}
+
+#reveal.anniversary-unlocked.letter-ready{
+  visibility:visible;
+}
+
+.love-envelope{
+  opacity:0;
+  visibility:hidden;
+}
+
+.secret.anniversary-ready .love-envelope{
+  opacity:1;
+  visibility:visible;
+  animation:envelopeAppear .7s ease both;
+}
+
+.envelope-flap{
+  transform-origin:top;
+  transition:transform .9s ease;
+}
+
+.envelope-letter{
+  opacity:0;
+  transform:translateY(0);
+  transition:transform 1s ease .5s,opacity .5s ease .5s;
+}
+
+.secret.anniversary-ready .envelope-flap{
+  transform:rotateX(180deg);
+}
+
+.secret.anniversary-ready .envelope-letter{
+  opacity:1;
+  transform:translateY(-55px);
+}
+
+.secret.anniversary-ready .envelope-heart{
+  opacity:0;
+  transition:opacity .3s ease;
+}
+
+@keyframes envelopeAppear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
 </style>
  <script>
 (()=>{
@@ -2277,5 +2393,47 @@ footer .toplink:hover{
  sections.forEach(section=>flowerObserver.observe(section));
 })();
 </script>
+ /* AUTOMATIC ANNIVERSARY LETTER REVEAL */
+(()=>{
+ const secret=document.getElementById('secret');
+ const reveal=document.getElementById('reveal');
+
+ if(!secret || !reveal)return;
+
+ let sectionVisible=false;
+ let started=false;
+
+ function startAnniversary(){
+  if(started || !sectionVisible)return;
+  if(!reveal.classList.contains('anniversary-unlocked'))return;
+
+  started=true;
+  secret.classList.add('anniversary-ready');
+
+  setTimeout(()=>{
+   reveal.classList.add('letter-ready');
+  },1800);
+ }
+
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   sectionVisible=entry.isIntersecting;
+   startAnniversary();
+  });
+ },{threshold:.25});
+
+ observer.observe(secret);
+
+ const unlockObserver=new MutationObserver(()=>{
+  startAnniversary();
+ });
+
+ unlockObserver.observe(reveal,{
+  attributes:true,
+  attributeFilter:['class']
+ });
+
+ startAnniversary();
+})();
 </body>
 </html>
