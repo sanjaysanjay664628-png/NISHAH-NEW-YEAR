@@ -2387,11 +2387,13 @@ footer .toplink:hover{
    }
 
    flowerObserver.unobserve(entry.target);
-  });
+   });
  },{threshold:.25});
 
  sections.forEach(section=>flowerObserver.observe(section));
 })();
+</script>
+
 <script>
  /* AUTOMATIC ANNIVERSARY LETTER REVEAL */
 (()=>{
@@ -2420,7 +2422,6 @@ footer .toplink:hover{
    sectionVisible=entry.isIntersecting;
    startAnniversary();
   });
-  </script>
  },{threshold:.25});
 
  observer.observe(secret);
