@@ -2392,7 +2392,7 @@ footer .toplink:hover{
 
  sections.forEach(section=>flowerObserver.observe(section));
 })();
-</script>
+<script>
  /* AUTOMATIC ANNIVERSARY LETTER REVEAL */
 (()=>{
  const secret=document.getElementById('secret');
@@ -2420,6 +2420,7 @@ footer .toplink:hover{
    sectionVisible=entry.isIntersecting;
    startAnniversary();
   });
+  </script>
  },{threshold:.25});
 
  observer.observe(secret);
