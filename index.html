@@ -1222,7 +1222,7 @@ const loveObserver = new IntersectionObserver(entries=>{
    loveObserver.unobserve(entry.target);
   }
  });
-},{threshold:0.12});
+},{threshold:0.01});
 
 document.querySelectorAll('.section,.secret,footer')
 .forEach(el=>loveObserver.observe(el));
