@@ -660,6 +660,13 @@ body{
   </audio>
 
   <button id="anniversaryPlay">🎵 Play Our Song</button>
+   <div class="song-progress-wrap">
+  <div class="song-time">
+    <span id="songCurrent">0:00</span>
+    <span id="songDuration">0:00</span>
+  </div>
+  <input id="songProgress" type="range" min="0" max="100" value="0" aria-label="Song progress">
+</div>
 </div>
 </div>
  </div>
@@ -1326,6 +1333,47 @@ if(newYearSongTwo){
 
  song.addEventListener('ended',()=>{
    button.textContent='🎵 Play Our Song';
+ });
+})();
+</script>
+ <script>
+(()=>{
+ const song=document.getElementById('anniversarySong');
+ const progress=document.getElementById('songProgress');
+ const current=document.getElementById('songCurrent');
+ const duration=document.getElementById('songDuration');
+
+ if(!song||!progress||!current||!duration)return;
+
+ function timeFormat(seconds){
+  if(!Number.isFinite(seconds))return '0:00';
+  const m=Math.floor(seconds/60);
+  const s=Math.floor(seconds%60);
+  return m+':'+String(s).padStart(2,'0');
+ }
+
+ song.addEventListener('loadedmetadata',()=>{
+  duration.textContent=timeFormat(song.duration);
+ });
+
+ song.addEventListener('timeupdate',()=>{
+  current.textContent=timeFormat(song.currentTime);
+  duration.textContent=timeFormat(song.duration);
+
+  if(Number.isFinite(song.duration)&&song.duration>0){
+   progress.value=(song.currentTime/song.duration)*100;
+  }
+ });
+
+ progress.addEventListener('input',()=>{
+  if(Number.isFinite(song.duration)&&song.duration>0){
+   song.currentTime=(progress.value/100)*song.duration;
+  }
+ });
+
+ song.addEventListener('ended',()=>{
+  progress.value=0;
+  current.textContent='0:00';
  });
 })();
 </script>
@@ -2119,6 +2167,115 @@ footer .toplink:hover{
   #lightboxImage{animation:none!important}
 }
 </style>
+<style>
+.gallery .photo{
+  display:block!important;
+  min-width:0;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.gallery .photo img{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:180px;
+  max-height:520px;
+  object-fit:contain!important;
+  background:#f6e9ed;
+}
+ .song-progress-wrap{
+  max-width:440px;
+  margin:20px auto 0;
+}
+.song-time{
+  display:flex;
+  justify-content:space-between;
+  color:#914461;
+  font:12px Arial,sans-serif;
+  margin-bottom:7px;
+}
+#songProgress{
+  width:100%;
+  accent-color:#8b405f;
+  cursor:pointer;
+}
+ /* Love Letter Soft Reveal */
+.letter p{
+  animation:letterSoftReveal 1s ease both;
+}
 
+.letter p:nth-child(2){animation-delay:.15s}
+.letter p:nth-child(3){animation-delay:.3s}
+.letter p:nth-child(4){animation-delay:.45s}
+.letter p:nth-child(5){animation-delay:.6s}
+.letter p:nth-child(6){animation-delay:.75s}
+.letter p:nth-child(7){animation-delay:.9s}
+.letter p:nth-child(8){animation-delay:1.05s}
+.letter p:nth-child(9){animation-delay:1.2s}
+
+@keyframes letterSoftReveal{
+  from{
+    opacity:0;
+    transform:translateY(12px);
+    filter:blur(3px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0);
+  }
+}
+ .ambientBloom{
+  position:fixed;
+  z-index:999;
+  pointer-events:none;
+  font-size:22px;
+  animation:ambientBloomFloat 7s ease-out forwards;
+}
+
+@keyframes ambientBloomFloat{
+  0%{
+    opacity:0;
+    transform:translateY(0) rotate(0deg) scale(.7);
+  }
+  15%{opacity:1}
+  100%{
+    opacity:0;
+    transform:translateY(-75vh) rotate(180deg) scale(1.2);
+  }
+}
+</style>
+ <script>
+(()=>{
+ const sections=document.querySelectorAll('.section');
+
+ const flowerObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+
+   const rect=entry.target.getBoundingClientRect();
+   const flowers=['🌸','🌷','🦋','✨'];
+
+   for(let i=0;i<4;i++){
+    const flower=document.createElement('span');
+    flower.className='ambientBloom';
+    flower.textContent=flowers[i];
+    flower.style.left=(rect.left+Math.random()*rect.width)+'px';
+    flower.style.bottom='-35px';
+    flower.style.animationDuration='7s';
+
+    document.body.appendChild(flower);
+    setTimeout(()=>flower.remove(),8000);
+   }
+
+   flowerObserver.unobserve(entry.target);
+  });
+ },{threshold:.25});
+
+ sections.forEach(section=>flowerObserver.observe(section));
+})();
+</script>
 </body>
 </html>
