@@ -285,40 +285,47 @@ footer{
 #nyDolls.walking img{
   animation:coupleWalk .58s ease-in-out infinite alternate;
 }
+
 #nyDolls.running img{
-  animation:coupleRun .24s ease-in-out infinite alternate;
+  animation:coupleRun .22s ease-in-out infinite alternate;
 }
+
 #nyDolls.lighting img{
-  animation:coupleLight .65s ease-in-out infinite alternate;
+  animation:coupleLight .5s ease-in-out infinite alternate;
 }
+
 #nyDolls.covering img{
-  animation:coupleCover .8s ease-in-out infinite alternate;
+  animation:coupleCover .35s ease-in-out infinite alternate;
 }
-/* Both look toward the cracker/fireworks together after returning */
+
 #nyDolls.watching img{
   animation:coupleWatch 1.1s ease-in-out infinite alternate;
 }
+
 @keyframes coupleWalk{
-  from{transform:translateY(0) rotate(0deg)}
-  to{transform:translateY(-3px) rotate(-.6deg)}
-}
-@keyframes coupleRun{
-  from{transform:translateY(0) rotate(-1deg)}
-  to{transform:translateY(-7px) rotate(1deg)}
-}
-@keyframes coupleLight{
-  from{transform:translateY(0) rotate(0deg)}
-  to{transform:translateY(-3px) rotate(-1deg)}
-}
-@keyframes coupleCover{
-  from{transform:translateY(0) scale(1)}
-  to{transform:translateY(2px) scale(.985)}
-}
-@keyframes coupleWatch{
-  from{transform:translateY(0) rotate(0deg) scale(1)}
-  to{transform:translateY(-3px) rotate(-1deg) scale(1.015)}
+  from{transform:translateY(0) rotate(0)}
+  to{transform:translateY(-4px) rotate(-1deg)}
 }
 
+@keyframes coupleRun{
+  from{transform:translateY(0) rotate(-2deg)}
+  to{transform:translateY(-9px) rotate(2deg)}
+}
+
+@keyframes coupleLight{
+  from{transform:translateY(0) rotate(0) scale(1)}
+  to{transform:translateY(5px) rotate(-5deg) scale(.97)}
+}
+
+@keyframes coupleCover{
+  from{transform:translateY(0) scale(1)}
+  to{transform:translateY(5px) scale(.96)}
+}
+
+@keyframes coupleWatch{
+  from{transform:translateY(0) scale(1)}
+  to{transform:translateY(-3px) scale(1.015)}
+}
 #nyCracker.lit{
  box-shadow:0 0 30px #ffad57,0 0 45px #ff493f;
  animation:nySpark .15s infinite alternate;
@@ -977,72 +984,104 @@ lightbox.addEventListener('touchend',event=>{
   document.body.style.overflow='auto';
 });
  function beginDollSequence(){
-
   const startX = W * 0.05;
   const crackerX = W * 0.72;
-  const coupleWidth = window.matchMedia('(max-width: 560px)').matches ? 150 : 168;
+
+  const coupleWidth =
+    window.matchMedia('(max-width:560px)').matches
+      ? 150 : 168;
+
   const stopX = crackerX - coupleWidth - 12;
 
-  // Both avatars start together
-  dolls.classList.add('walking');
-  dolls.style.transform = 'translateX(' + startX + 'px)';
+  // STARTING POSITION
+  dolls.classList.remove(
+    'walking','running','lighting','covering','watching'
+  );
 
-  showText.textContent = 'Sanjay & Nishah are walking together... ❤️';
+  dolls.style.transition = 'none';
+  dolls.style.transform =
+    'translateX(' + startX + 'px)';
 
-  // Walk slowly towards the cracker
+  showText.textContent =
+    'Sanjay & Nishah are together... ❤️';
+
+  // WALK TO CRACKER
   later(()=>{
+    dolls.classList.add('walking');
     dolls.style.transition = 'transform 4.5s linear';
-    dolls.style.transform = 'translateX(' + stopX + 'px)';
-  },100);
+    dolls.style.transform =
+      'translateX(' + stopX + 'px)';
 
-  // Stop near the cracker
+    showText.textContent =
+      'Walking together to light our celebration... ❤️';
+  },500);
+
+  // REACH CRACKER AND STOP
   later(()=>{
     dolls.classList.remove('walking');
-    showText.textContent = 'Lighting our special cracker together... ❤️';
-  },4600);
+    showText.textContent =
+      'Let’s light it together... ❤️';
+  },5100);
 
-  // Wait together for 2 seconds
+  // LEAN FORWARD TO LIGHT THE FUSE
   later(()=>{
     dolls.classList.add('lighting');
-    showText.textContent = 'Together, lighting up our sky... ✨';
-  },6600);
+    showText.textContent =
+      'Lighting the cracker together... 🔥';
+  },6500);
 
-  // Light the fuse
+  // FUSE IGNITES
   later(()=>{
     fuse.classList.add('lit');
     document.getElementById('nyCracker').classList.add('lit');
-    showText.textContent = 'Our little celebration begins! 🔥';
-  },7200);
 
-  // Both turn and run back
+    showText.textContent =
+      'The fuse is burning! 🔥';
+  },7500);
+
+  // HOLD FOR 2 SECONDS
+  later(()=>{
+    showText.textContent =
+      'Run, Nishahhh! 🙈❤️';
+  },9500);
+
+  // RUN BACK TO START
   later(()=>{
     dolls.classList.remove('lighting');
     dolls.classList.add('running');
 
     dolls.style.transition = 'transform 2.5s ease-in';
     dolls.style.transform =
-      'translateX(' + startX + 'px) rotateY(180deg)';
+      'translateX(' + startX + 'px)';
 
-    showText.textContent = 'Run together! 🙈❤️';
-  },8300);
+    showText.textContent =
+      'Running back together! ❤️';
+  },10000);
 
-  // Stop together, turn back toward the cracker, and watch the fireworks.
-  // The shared couple image turns as one, so both face the same direction at once.
+  // REACH START AND COVER EARS
   later(()=>{
-    dolls.classList.remove('running','covering');
+    dolls.classList.remove('running');
+    dolls.classList.add('covering');
+
+    dolls.style.transition = 'transform .5s ease-out';
+
+    showText.textContent =
+      'Cover your ears! 🙈❤️';
+  },12600);
+
+  // WATCH FIREWORKS
+  later(()=>{
+    dolls.classList.remove('covering');
     dolls.classList.add('watching');
 
-    dolls.style.transition = 'transform .65s ease-out';
-    dolls.style.transform = 'translateX(' + startX + 'px) rotateY(0deg)';
+    showText.textContent =
+      'Together, watching our beautiful fireworks! 🎆❤️';
+  },13600);
 
-    showText.textContent = 'Together, watching our beautiful fireworks! ❤️';
-  },10900);
-
-  // Keep the existing fireworks timing
+  // FIREWORKS CUE REMAINS AT SONG 00:28
   later(()=>{
-    showText.textContent = 'Here it comes! 🎆';
     startFireworksAfterFuse();
-  },13500);
+  },14500);
 }
  // CLICK HERE BUTTON
 startBtn.addEventListener('click', async()=>{
