@@ -683,7 +683,7 @@ body{
   <div class="envelope">
     <div class="envelope-flap"></div>
     <div class="envelope-letter">
-      💌 A little letter for you
+      <span class="letter-icon">💌</span> A little letter for you
     </div>
     <div class="envelope-heart">❤️</div>
   </div>
@@ -2605,6 +2605,10 @@ footer .toplink:hover{
 @keyframes envelopeAppear{
   from{opacity:0;transform:translateY(20px)}
   to{opacity:1;transform:translateY(0)}
+}
+ .letter-icon{
+  font-size:18px;
+  vertical-align:middle;
 }
 </style>
  <script>
