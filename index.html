@@ -1398,7 +1398,9 @@ if(isAnniversary){
   byline.textContent = 'BY SANJAY';
   text.textContent = 'Every new year is more beautiful with you.';
 }
- function stopFireworks(){
+}  
+ 
+function stopFireworks(){
   if(launchTimer){clearInterval(launchTimer);launchTimer=null;}
   // Final heart-shaped burst; the message stays visible while fireworks finish.
   heartBurst(W/2,H*.30);
