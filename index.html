@@ -1360,6 +1360,8 @@ lightbox.addEventListener('touchend',event=>{
  }
  function later(fn,delay){const t=setTimeout(fn,delay);showTimers.push(t);}
  function showNewYearMessage(){
+  const message = document.getElementById('nyMessage');
+if(!message)return;
   const now = new Date();
   const isAnniversary =
   now >= new Date('2027-01-11T00:00:00+05:30');
@@ -1367,7 +1369,7 @@ lightbox.addEventListener('touchend',event=>{
   const heading = message.querySelector('h1');
   const byline = message.querySelector('.byline');
   const text = message.querySelector('.nyText');
-
+message.style.display = 'block';
   const letterColors = [
   '#ffd166',
   '#ff9f9f',
@@ -1398,6 +1400,7 @@ if(isAnniversary){
   byline.textContent = 'BY SANJAY';
   text.textContent = 'Every new year is more beautiful with you.';
 }
+  message.style.display = 'block';
 }  
  
 function stopFireworks(){
