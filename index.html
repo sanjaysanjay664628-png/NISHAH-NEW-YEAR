@@ -1368,18 +1368,35 @@ lightbox.addEventListener('touchend',event=>{
   const byline = message.querySelector('.byline');
   const text = message.querySelector('.nyText');
 
-  if(isAnniversary){
-    heading.innerHTML = 'HAPPY 2ND ANNIVERSARY<br>NISHAHHH ❤️';
-    byline.textContent = 'FOREVER YOURS, SANJAY';
-    text.textContent = 'Two years of love, and forever to go. ❤️';
-  }else{
-    heading.innerHTML = 'HAPPYYY NEW YEAR<br>NISHAHHH ❤️';
-    byline.textContent = 'BY SANJAY';
-    text.textContent = 'Every new year is more beautiful with you.';
-  }
+  const letterColors = [
+  '#ffd166',
+  '#ff9f9f',
+  '#f5a9d6',
+  '#c9a7ff',
+  '#91caff',
+  '#8de3d0',
+  '#ffc078'
+];
 
-  message.style.display='flex';
-  continueBtn.style.display='none';
+function rainbowLetters(value){
+  return [...value].map((char,index)=>{
+    if(char === ' ') return '&nbsp;';
+    return `<span style="color:${letterColors[index % letterColors.length]};text-shadow:0 0 8px ${letterColors[index % letterColors.length]}55">${char}</span>`;
+  }).join('');
+}
+
+if(isAnniversary){
+  heading.innerHTML =
+    rainbowLetters('HAPPY 2ND ANNIVERSARY') + '<br>' +
+    rainbowLetters('NISHAHHH ❤️');
+  byline.textContent = 'FOREVER YOURS, SANJAY';
+  text.textContent = 'Two years of love, and forever to go. ❤️';
+}else{
+  heading.innerHTML =
+    rainbowLetters('HAPPYYY NEW YEAR') + '<br>' +
+    rainbowLetters('NISHAHHH ❤️');
+  byline.textContent = 'BY SANJAY';
+  text.textContent = 'Every new year is more beautiful with you.';
 }
  function stopFireworks(){
   if(launchTimer){clearInterval(launchTimer);launchTimer=null;}
