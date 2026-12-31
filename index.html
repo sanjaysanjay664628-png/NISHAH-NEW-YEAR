@@ -2865,7 +2865,7 @@ const truths=[
 ];
 
 const dares=[
- "Enakku oru cute voice note anuppu! ❤️",
+ "Enakku oru 30-second romantic voice call panni, unakku enna pidikkumnu sollu! ❤️",
  "Enna pathi 3 cute words sollu!",
  "Enakku oru romantic message type pannu!",
  "Enakku 5 virtual kisses anuppu! 😘",
@@ -2944,23 +2944,6 @@ function tdRoll(){
   $('tdAnswer').value='';
   $('tdDareAnswer').style.display='block';
  }
-const isVoiceDare=current==="Enakku oru cute voice note anuppu! ❤️";
-
-$('tdAnswer').style.display=isVoiceDare?'none':'block';
-$('tdVoiceRecorder').style.display=isVoiceDare?'block':'none';
-
-if(voiceURL){
- URL.revokeObjectURL(voiceURL);
-}
-voiceBlob=null;
-voiceURL=null;
-$('tdVoicePreview').removeAttribute('src');
-$('tdVoicePreview').style.display='none';
-$('tdRecordBtn').style.display='inline-block';
-$('tdStopBtn').style.display='none';
- $('tdIntro').textContent='Your challenge is ready! ❤️';
- $('tdSubmit').style.display='inline-block';
-}
 
 window.tdPick=function(index){
  selectedOption=index;
@@ -3013,19 +2996,16 @@ window.tdStopRecording=function(){
   mediaRecorder.stop();
  }
 };
-window.tdSubmit=function(){
- let answer='';
+}else{
+ answer=$('tdAnswer').value.trim();
 
- if(currentType==='truth'){
-  if(selectedOption===null){
-   alert('Choose your answer first! ❤️');
-   return;
-  }
+ if(!answer){
+  alert('Please enter your answer first! ❤️');
+  return;
+ }
 
-  answer=current.a[selectedOption];
-  truthPool.splice(truthPool.indexOf(current),1);
-
- }else{
+ darePool.splice(darePool.indexOf(current),1);
+}
   const isVoiceDare=current==="Enakku oru cute voice note anuppu! ❤️";
 
   if(isVoiceDare){
