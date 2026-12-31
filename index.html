@@ -753,35 +753,37 @@ body{
 <section class="section" id="truthDare">
   <div class="sub">09 · Midnight Special ❤️</div>
   <h2>Truth or Dare?</h2>
-  <div class="paper" id="tdGame">
-    <p id="tdIntro">Let's play a little game, Nishahhh! ❤️</p>
+  
+<div class="paper" id="tdGame">
+  <p id="tdIntro">Let's play a little game, Nishahhh! ❤️</p>
 
-    <div id="tdChoice">
-      <h3 id="tdPrompt">Truth or Dare?</h3>
-      <p>Choose your challenge!</p>
-      <button type="button" onclick="tdChoose('truth')">Truth 💗</button>
-      <button type="button" onclick="tdChoose('dare')">Dare 🔥</button>
-    </div>
+  <div id="tdDice" style="font-size:55px">🎲</div>
+  <p id="tdType">Ready?</p>
+  <h3 id="tdQuestion">Let's roll the dice!</h3>
 
-    <div id="tdChallenge" style="display:none">
-      <p id="tdType"></p>
-      <h3 id="tdQuestion"></h3>
-      <textarea id="tdAnswer" rows="3" placeholder="Your answer here..."></textarea>
-      <button type="button" onclick="tdNext()">Next ❤️</button>
-    </div>
-
-    <div id="tdProgress">
-      <p>Truth remaining: <b id="tdTruthLeft">5</b></p>
-      <p>Dare remaining: <b id="tdDareLeft">5</b></p>
-    </div>
-
-    <div id="tdFinish" style="display:none">
-      <h3>You completed all 10 challenges! ❤️</h3>
-      <p>Send your answers to Sanjay!</p>
-      <button type="button" onclick="tdSend()">Send answers on WhatsApp 💌</button>
-    </div>
+  <div id="tdTruthOptions" style="display:none">
+    <button type="button" onclick="tdPick(0)" class="tdOption"></button>
+    <button type="button" onclick="tdPick(1)" class="tdOption"></button>
+    <button type="button" onclick="tdPick(2)" class="tdOption"></button>
   </div>
-</section>
+
+  <div id="tdDareAnswer" style="display:none">
+    <textarea id="tdAnswer" rows="3" placeholder="Your answer here..."></textarea>
+  </div>
+
+  <button type="button" id="tdSubmit" onclick="tdSubmit()">Submit ❤️</button>
+
+  <div id="tdProgress">
+    <p>Truth remaining: <b id="tdTruthLeft">5</b></p>
+    <p>Dare remaining: <b id="tdDareLeft">5</b></p>
+  </div>
+
+  <div id="tdFinish" style="display:none">
+    <h3>You completed all 10 challenges! ❤️</h3>
+    <p>Send your answers!</p>
+    <button type="button" onclick="tdSend()">Send answers on WhatsApp 💌</button>
+  </div>
+</div>
 
 <section class="secret" id="secret">
  <div class="sub">A little secret, just for you</div>
@@ -2823,97 +2825,177 @@ footer .toplink:hover{
  
 <script>
 (()=>{
- const truths=[
-  "What's your favourite memory with Sanjay?",
-  "When did you first realise you loved Sanjay?",
-  "What's one thing you want to do together?",
-  "What is your favourite thing about Sanjay?",
-  "If you could relive one day with Sanjay, which day would it be?"
- ];
+ 
+const truths=[
+ {
+  q:"Enna first time paathappo unakku enna thonuchu?",
+  a:[
+   "Romba cute-ah irundheenga ❤️",
+   "Konjam shy-ah irundhen 🥰",
+   "Appove love vandhuduchu 😘"
+  ]
+ },
+ {
+  q:"Namma rendu perula yaaru adhigama possessive?",
+  a:["Nee dhaan 😜","Naan dhaan ❤️","Rendu perum dhaan 🥰"]
+ },
+ {
+  q:"En kitta sollaama vechurukka oru cute secret enna?",
+  a:["Oru cute surprise 🤫","Oru romantic aasai ❤️","Oru chinna ragasiyam 😘"]
+ },
+ {
+  q:"Namma first meet-la unakku romba pidicha moment edhu?",
+  a:["Kai pidichadhu ❤️","First hug / kiss 🥰","Full day-um kooda irundhadhu 😍"]
+ },
+ {
+  q:"En kooda future-la kandippa nadakkanum nu aasai padura vishayam enna?",
+  a:["Oru long trip ✈️","Oru romantic life ❤️","Eppovum onna irukkanum 🥹"]
+ }
+];
 
- const dares=[
-  "Send Sanjay your cutest selfie!",
-  "Send Sanjay a voice note saying 'I love you'!",
-  "Give Sanjay three virtual kisses! 😘",
-  "Write a cute romantic message for Sanjay!",
-  "Tell Sanjay one secret romantic wish!"
- ];
+const dares=[
+ "Enakku oru cute voice note anuppu! ❤️",
+ "Enna pathi 3 cute words sollu!",
+ "Enakku oru romantic message type pannu!",
+ "Enakku 5 virtual kisses anuppu! 😘",
+ "En kooda unakku irukkura oru romantic wish-ah sollu!"
+];
 
- let truthPool=[...truths];
- let darePool=[...dares];
- let answers=[];
- let current=null;
- let currentType=null;
+let truthPool=[...truths];
+let darePool=[...dares];
+let answers=[];
+let current=null;
+let currentType=null;
+let selectedOption=null;
 
- const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
 
- function updateCounts(){
-  $('tdTruthLeft').textContent=truthPool.length;
-  $('tdDareLeft').textContent=darePool.length;
+function updateCounts(){
+ $('tdTruthLeft').textContent=truthPool.length;
+ $('tdDareLeft').textContent=darePool.length;
+}
+
+function tdRoll(){
+ if(!truthPool.length && !darePool.length){
+  $('tdDice').style.display='none';
+  $('tdType').style.display='none';
+  $('tdQuestion').style.display='none';
+  $('tdTruthOptions').style.display='none';
+  $('tdDareAnswer').style.display='none';
+  $('tdSubmit').style.display='none';
+  $('tdFinish').style.display='block';
+  $('tdIntro').textContent='You did it, Nishahhh! ❤️';
+  return;
  }
 
- window.tdChoose=function(type){
-  if(type==='truth' && !truthPool.length)return;
-  if(type==='dare' && !darePool.length)return;
+ $('tdSubmit').style.display='none';
+ $('tdTruthOptions').style.display='none';
+ $('tdDareAnswer').style.display='none';
 
-  currentType=type;
-  const pool=type==='truth'?truthPool:darePool;
-  const index=Math.floor(Math.random()*pool.length);
-  current=pool.splice(index,1)[0];
+ $('tdIntro').textContent='Rolling the dice... 🎲';
+ $('tdDice').textContent='🎲';
 
-  $('tdChoice').style.display='none';
-  $('tdChallenge').style.display='block';
-  $('tdType').textContent=type==='truth'?'💗 TRUTH':'🔥 DARE';
+ const available=[];
+ if(truthPool.length)available.push('truth');
+ if(darePool.length)available.push('dare');
+
+ currentType=available[Math.floor(Math.random()*available.length)];
+
+ const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+ $('tdDice').textContent=faces[Math.floor(Math.random()*6)];
+
+ if(currentType==='truth'){
+  const index=Math.floor(Math.random()*truthPool.length);
+  current=truthPool[index];
+
+  $('tdType').textContent='💗 TRUTH';
+  $('tdQuestion').textContent=current.q;
+
+  const buttons=document.querySelectorAll('.tdOption');
+  buttons.forEach((button,i)=>{
+   button.textContent=String.fromCharCode(65+i)+'. '+current.a[i];
+   button.style.background='';
+   button.style.color='';
+  });
+
+  selectedOption=null;
+  $('tdTruthOptions').style.display='block';
+
+ }else{
+  const index=Math.floor(Math.random()*darePool.length);
+  current=darePool[index];
+
+  $('tdType').textContent='🔥 DARE';
   $('tdQuestion').textContent=current;
   $('tdAnswer').value='';
-  updateCounts();
- };
+  $('tdDareAnswer').style.display='block';
+ }
 
- window.tdNext=function(){
-  const answer=$('tdAnswer').value.trim();
+ $('tdIntro').textContent='Your challenge is ready! ❤️';
+ $('tdSubmit').style.display='inline-block';
+}
+
+window.tdPick=function(index){
+ selectedOption=index;
+
+ document.querySelectorAll('.tdOption').forEach((button,i)=>{
+  button.style.background=i===index?'#e88bb5':'';
+  button.style.color=i===index?'white':'';
+ });
+};
+
+window.tdSubmit=function(){
+ let answer='';
+
+ if(currentType==='truth'){
+  if(selectedOption===null){
+   alert('Choose your answer first! ❤️');
+   return;
+  }
+  answer=current.a[selectedOption];
+  truthPool.splice(truthPool.indexOf(current),1);
+
+ }else{
+  answer=$('tdAnswer').value.trim();
   if(!answer){
    alert('Please enter your answer first! ❤️');
    return;
   }
+  darePool.splice(darePool.indexOf(current),1);
+ }
 
-  answers.push({
-   type:currentType.toUpperCase(),
-   question:current,
-   answer:answer
-  });
-
-  current=null;
-  currentType=null;
-  $('tdChallenge').style.display='none';
-
-  if(!truthPool.length && !darePool.length){
-   $('tdChoice').style.display='none';
-   $('tdFinish').style.display='block';
-   $('tdIntro').textContent='You did it, Nishahhh! ❤️';
-  }else{
-   $('tdChoice').style.display='block';
-   $('tdPrompt').textContent='Truth or Dare?';
-   $('tdIntro').textContent='Choose your next challenge! ❤️';
-  }
-
-  updateCounts();
- };
-
- window.tdSend=function(){
-  let message='Nishahhh Truth or Dare Answers ❤️\n\n';
-
-  answers.forEach((item,i)=>{
-   message+=(i+1)+'. '+item.type+'\n';
-   message+='Challenge: '+item.question+'\n';
-   message+='Answer: '+item.answer+'\n\n';
-  });
-
-  const url='https://wa.me/919361670944?text='+encodeURIComponent(message);
-  window.open(url,'_blank');
- };
+ answers.push({
+  type:currentType.toUpperCase(),
+  question:currentType==='truth'?current.q:current,
+  answer:answer
+ });
 
  updateCounts();
-})();
+ current=null;
+ selectedOption=null;
+ currentType=null;
+
+ $('tdSubmit').style.display='none';
+ $('tdIntro').textContent='Answer saved! ❤️';
+
+ setTimeout(tdRoll,900);
+};
+
+window.tdSend=function(){
+ let message='Nishahhh Truth or Dare Answers ❤️\n\n';
+
+ answers.forEach((item,i)=>{
+  message+=(i+1)+'. '+item.type+'\n';
+  message+='Challenge: '+item.question+'\n';
+  message+='Answer: '+item.answer+'\n\n';
+ });
+
+ const url='https://wa.me/919361670944?text='+encodeURIComponent(message);
+ window.open(url,'_blank');
+};
+
+updateCounts();
+tdRoll();
 </script>
 </body>
 </html>
