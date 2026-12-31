@@ -770,19 +770,7 @@ body{
   <div id="tdDareAnswer" style="display:none">
     <textarea id="tdAnswer" rows="3" placeholder="Your answer here..."></textarea>
   </div>
-
- <div id="tdVoiceRecorder" style="display:none">
-  <button type="button" id="tdRecordBtn" onclick="tdStartRecording()">
-    🎙️ Record Voice
-  </button>
-
-  <button type="button" id="tdStopBtn" onclick="tdStopRecording()" style="display:none">
-    ⏹️ Stop Recording
-  </button>
-
-  <audio id="tdVoicePreview" controls style="display:none;width:100%;margin-top:12px"></audio>
-</div>
-  <button type="button" id="tdSubmit" onclick="tdSubmit()">Submit ❤️</button>
+<button type="button" id="tdSubmit" onclick="tdSubmit()">Submit ❤️</button>
 
   <div id="tdProgress">
     <p>Truth remaining: <b id="tdTruthLeft">5</b></p>
@@ -795,6 +783,7 @@ body{
     <button type="button" onclick="tdSend()">Send answers on WhatsApp 💌</button>
   </div>
 </div>
+</section>
 
 <section class="secret" id="secret">
  <div class="sub">A little secret, just for you</div>
@@ -2834,17 +2823,13 @@ footer .toplink:hover{
 })();
 </script>
  
+
 <script>
 (()=>{
- 
 const truths=[
  {
   q:"Enna first time paathappo unakku enna thonuchu?",
-  a:[
-   "Romba cute-ah irundheenga ❤️",
-   "Konjam shy-ah irundhen 🥰",
-   "Appove love vandhuduchu 😘"
-  ]
+  a:["Romba cute-ah irundheenga ❤️","Konjam shy-ah irundhen 🥰","Appove love vandhuduchu 😘"]
  },
  {
   q:"Namma rendu perula yaaru adhigama possessive?",
@@ -2878,10 +2863,6 @@ let answers=[];
 let current=null;
 let currentType=null;
 let selectedOption=null;
-let mediaRecorder=null;
-let voiceChunks=[];
-let voiceBlob=null;
-let voiceURL=null;
 const $=id=>document.getElementById(id);
 
 function updateCounts(){
@@ -2916,7 +2897,7 @@ function tdRoll(){
  currentType=available[Math.floor(Math.random()*available.length)];
 
  const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
- $('tdDice').textContent=faces[Math.floor(Math.random()*6)];
+ $('tdDice').textContent=faces[Math.floor(Math.random()*faces.length)];
 
  if(currentType==='truth'){
   const index=Math.floor(Math.random()*truthPool.length);
@@ -2925,8 +2906,7 @@ function tdRoll(){
   $('tdType').textContent='💗 TRUTH';
   $('tdQuestion').textContent=current.q;
 
-  const buttons=document.querySelectorAll('.tdOption');
-  buttons.forEach((button,i)=>{
+  document.querySelectorAll('.tdOption').forEach((button,i)=>{
    button.textContent=String.fromCharCode(65+i)+'. '+current.a[i];
    button.style.background='';
    button.style.color='';
@@ -2934,7 +2914,6 @@ function tdRoll(){
 
   selectedOption=null;
   $('tdTruthOptions').style.display='block';
-
  }else{
   const index=Math.floor(Math.random()*darePool.length);
   current=darePool[index];
@@ -2945,7 +2924,12 @@ function tdRoll(){
   $('tdDareAnswer').style.display='block';
  }
 
+ $('tdIntro').textContent='Your challenge is ready! ❤️';
+ $('tdSubmit').style.display='inline-block';
+}
+
 window.tdPick=function(index){
+ if(currentType!=='truth' || !current || index<0 || index>2)return;
  selectedOption=index;
 
  document.querySelectorAll('.tdOption').forEach((button,i)=>{
@@ -2953,97 +2937,37 @@ window.tdPick=function(index){
   button.style.color=i===index?'white':'';
  });
 };
-window.tdStartRecording=async function(){
- if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-  alert('Voice recording is not supported in this browser.');
-  return;
- }
 
- try{
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+window.tdSubmit=function(){
+ let answer='';
 
-  voiceChunks=[];
-  mediaRecorder=new MediaRecorder(stream);
+ if(!current || !currentType)return;
 
-  mediaRecorder.ondataavailable=function(e){
-   if(e.data.size>0)voiceChunks.push(e.data);
-  };
+ if(currentType==='truth'){
+  if(selectedOption===null){
+   alert('Choose your answer first! ❤️');
+   return;
+  }
 
-  mediaRecorder.onstop=function(){
-   voiceBlob=new Blob(voiceChunks,{type:mediaRecorder.mimeType});
-   voiceURL=URL.createObjectURL(voiceBlob);
+  answer=current.a[selectedOption];
+  truthPool.splice(truthPool.indexOf(current),1);
+ }else{
+  answer=$('tdAnswer').value.trim();
 
-   $('tdVoicePreview').src=voiceURL;
-   $('tdVoicePreview').style.display='block';
-   $('tdRecordBtn').style.display='inline-block';
-   $('tdStopBtn').style.display='none';
-
-   stream.getTracks().forEach(track=>track.stop());
-  };
-
-  mediaRecorder.start();
-
-  $('tdRecordBtn').style.display='none';
-  $('tdStopBtn').style.display='inline-block';
-
- }catch(error){
-  alert('Please allow microphone access to record your voice. ❤️');
- }
-};
-
-window.tdStopRecording=function(){
- if(mediaRecorder && mediaRecorder.state==='recording'){
-  mediaRecorder.stop();
- }
-};
-}else{
- answer=$('tdAnswer').value.trim();
-
- if(!answer){
-  alert('Please enter your answer first! ❤️');
-  return;
- }
-
- darePool.splice(darePool.indexOf(current),1);
-}
-  const isVoiceDare=current==="Enakku oru cute voice note anuppu! ❤️";
-
-  if(isVoiceDare){
-   if(!voiceBlob){
-    alert('Please record your voice first! 🎙️');
-    return;
-   }
-   answer='Voice message recorded ❤️';
-  }else{
-   answer=$('tdAnswer').value.trim();
-
-   if(!answer){
-    alert('Please enter your answer first! ❤️');
-    return;
-   }
+  if(!answer){
+   alert('Please enter your answer first! ❤️');
+   return;
   }
 
   darePool.splice(darePool.indexOf(current),1);
  }
-const savedVoice =
- currentType==='dare' &&
- current==="Enakku oru cute voice note anuppu! ❤️"
- ? voiceBlob : null;
+
  answers.push({
   type:currentType.toUpperCase(),
   question:currentType==='truth'?current.q:current,
-  answer:answer,
-voice:savedVoice
+  answer:answer
  });
-if(savedVoice){
- const link=document.createElement('a');
- const url=URL.createObjectURL(savedVoice);
- link.href=url;
- link.download='Nishah-Voice-Message.webm';
- link.click();
 
- setTimeout(()=>URL.revokeObjectURL(url),10000);
-}
  updateCounts();
  current=null;
  selectedOption=null;
