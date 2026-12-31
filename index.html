@@ -567,6 +567,35 @@ body{
  .photo,.wish,.reason,.event{transition:none!important}
 }
 
+#truthDare .paper{
+  text-align:center;
+}
+#truthDare button{
+  margin:8px 5px;
+  padding:12px 20px;
+  border:0;
+  border-radius:25px;
+  cursor:pointer;
+}
+#truthDare textarea{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:15px 0;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #d9a5bd;
+  font:inherit;
+  resize:vertical;
+}
+#tdProgress{
+  margin-top:20px;
+  padding-top:12px;
+  border-top:1px solid #d9a5bd;
+}
+#tdProgress p{
+  margin:6px;
+}
 </style>
 </head>
 
@@ -719,6 +748,39 @@ body{
   <button onclick="quiz('no')">June 19</button>
   <div class="answer" id="answer"></div>
  </div>
+</section>
+
+<section class="section" id="truthDare">
+  <div class="sub">09 · Midnight Special ❤️</div>
+  <h2>Truth or Dare?</h2>
+  <div class="paper" id="tdGame">
+    <p id="tdIntro">Let's play a little game, Nishahhh! ❤️</p>
+
+    <div id="tdChoice">
+      <h3 id="tdPrompt">Truth or Dare?</h3>
+      <p>Choose your challenge!</p>
+      <button type="button" onclick="tdChoose('truth')">Truth 💗</button>
+      <button type="button" onclick="tdChoose('dare')">Dare 🔥</button>
+    </div>
+
+    <div id="tdChallenge" style="display:none">
+      <p id="tdType"></p>
+      <h3 id="tdQuestion"></h3>
+      <textarea id="tdAnswer" rows="3" placeholder="Your answer here..."></textarea>
+      <button type="button" onclick="tdNext()">Next ❤️</button>
+    </div>
+
+    <div id="tdProgress">
+      <p>Truth remaining: <b id="tdTruthLeft">5</b></p>
+      <p>Dare remaining: <b id="tdDareLeft">5</b></p>
+    </div>
+
+    <div id="tdFinish" style="display:none">
+      <h3>You completed all 10 challenges! ❤️</h3>
+      <p>Send your answers to Sanjay!</p>
+      <button type="button" onclick="tdSend()">Send answers on WhatsApp 💌</button>
+    </div>
+  </div>
 </section>
 
 <section class="secret" id="secret">
@@ -2756,6 +2818,101 @@ footer .toplink:hover{
  });
 
  startAnniversary();
+})();
+</script>
+ 
+<script>
+(()=>{
+ const truths=[
+  "What's your favourite memory with Sanjay?",
+  "When did you first realise you loved Sanjay?",
+  "What's one thing you want to do together?",
+  "What is your favourite thing about Sanjay?",
+  "If you could relive one day with Sanjay, which day would it be?"
+ ];
+
+ const dares=[
+  "Send Sanjay your cutest selfie!",
+  "Send Sanjay a voice note saying 'I love you'!",
+  "Give Sanjay three virtual kisses! 😘",
+  "Write a cute romantic message for Sanjay!",
+  "Tell Sanjay one secret romantic wish!"
+ ];
+
+ let truthPool=[...truths];
+ let darePool=[...dares];
+ let answers=[];
+ let current=null;
+ let currentType=null;
+
+ const $=id=>document.getElementById(id);
+
+ function updateCounts(){
+  $('tdTruthLeft').textContent=truthPool.length;
+  $('tdDareLeft').textContent=darePool.length;
+ }
+
+ window.tdChoose=function(type){
+  if(type==='truth' && !truthPool.length)return;
+  if(type==='dare' && !darePool.length)return;
+
+  currentType=type;
+  const pool=type==='truth'?truthPool:darePool;
+  const index=Math.floor(Math.random()*pool.length);
+  current=pool.splice(index,1)[0];
+
+  $('tdChoice').style.display='none';
+  $('tdChallenge').style.display='block';
+  $('tdType').textContent=type==='truth'?'💗 TRUTH':'🔥 DARE';
+  $('tdQuestion').textContent=current;
+  $('tdAnswer').value='';
+  updateCounts();
+ };
+
+ window.tdNext=function(){
+  const answer=$('tdAnswer').value.trim();
+  if(!answer){
+   alert('Please enter your answer first! ❤️');
+   return;
+  }
+
+  answers.push({
+   type:currentType.toUpperCase(),
+   question:current,
+   answer:answer
+  });
+
+  current=null;
+  currentType=null;
+  $('tdChallenge').style.display='none';
+
+  if(!truthPool.length && !darePool.length){
+   $('tdChoice').style.display='none';
+   $('tdFinish').style.display='block';
+   $('tdIntro').textContent='You did it, Nishahhh! ❤️';
+  }else{
+   $('tdChoice').style.display='block';
+   $('tdPrompt').textContent='Truth or Dare?';
+   $('tdIntro').textContent='Choose your next challenge! ❤️';
+  }
+
+  updateCounts();
+ };
+
+ window.tdSend=function(){
+  let message='Nishahhh Truth or Dare Answers ❤️\n\n';
+
+  answers.forEach((item,i)=>{
+   message+=(i+1)+'. '+item.type+'\n';
+   message+='Challenge: '+item.question+'\n';
+   message+='Answer: '+item.answer+'\n\n';
+  });
+
+  const url='https://wa.me/919361670944?text='+encodeURIComponent(message);
+  window.open(url,'_blank');
+ };
+
+ updateCounts();
 })();
 </script>
 </body>
