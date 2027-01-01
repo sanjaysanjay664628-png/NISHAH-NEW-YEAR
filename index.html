@@ -1533,7 +1533,20 @@ message.style.display = 'block';
   '#8de3d0',
   '#ffc078'
 ];
+window.testAnniversary = function(){
+  const message = document.getElementById('nyMessage');
+  const heading = message.querySelector('h1');
+  const byline = message.querySelector('.byline');
+  const text = message.querySelector('.nyText');
 
+  heading.innerHTML =
+    rainbowLetters('HAPPY 2ND ANNIVERSARY') + '<br>' +
+    rainbowLetters('NISHAHHH ❤️');
+
+  byline.textContent = 'FOREVER YOURS, SANJAY';
+  text.textContent = 'Two years of love, and forever to go. ❤️';
+  message.style.display = 'block';
+};
 function rainbowLetters(value){
   return [...value].map((char,index)=>{
     if(char === ' ') return '&nbsp;';
