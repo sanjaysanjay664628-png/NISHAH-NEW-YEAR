@@ -206,7 +206,26 @@ body{
 .photo img{
  border-radius:5px;
 }
+.meetup-photo{
+  display:block;
+  width:100px;
+  height:100px;
+  margin:12px auto 0;
+  padding:5px;
+  border:1px solid #f0dce1;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:0 6px 16px #55203720;
+  cursor:zoom-in;
+}
 
+.meetup-photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:6px;
+}
 .pill,.game button{
  background:linear-gradient(135deg,#8d4562,#642a45);
  border:1px solid #d9b77e;
@@ -877,6 +896,9 @@ body{
       Andha naal en life-la marakka mudiyadha naal,
       en pondaati! ❤️
     </p>
+       <button class="meetup-photo" type="button" data-meetup-photo>
+      <img src="photos/meetup/meetup-01.jpeg" alt="Our first meet">
+    </button>
   </div>
 
   <div class="meetup-item">
@@ -890,6 +912,9 @@ body{
       Un kooda shopping pona andha simple day kooda
       enakku beautiful memory-ah maariduchu! ❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-02.jpeg" alt="Our shopping day">
+</button>
   </div>
 
   <div class="meetup-item">
@@ -904,6 +929,9 @@ body{
       Andha chinna moment kooda namma rendu peroda
       special memory-ah maariduchu! 🥹❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-03.jpeg" alt="Black and white memories">
+</button>
   </div>
 
   <div class="meetup-item">
@@ -921,6 +949,9 @@ body{
       naanum unna konjittu irundhen.
       Andha naal full-ah namakkana special moments! ❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-04.jpeg" alt="Just you and me">
+</button>
   </div>
 
   <div class="meetup-item">
@@ -934,6 +965,9 @@ body{
       Namma rendu peroda smiles-um andha photos-um
       enakku eppovume special! ❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-05.jpeg" alt="Blue dress and mirror selfies">
+</button>
   </div>
 
   <div class="meetup-item">
@@ -947,6 +981,9 @@ body{
       andha naal eppadi pochu-nu theriyave illa.
       Oru simple day, aana azhagana memory! ❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-06.jpeg" alt="Three of us at Gandhi Mandapam">
+</button>
   </div>
 
   <div class="meetup-item">
@@ -961,6 +998,9 @@ body{
       spend panna andha 15 minutes enakku special.
       Apram train-la kelambinen, pondaati! ❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-07.jpeg" alt="Before Jaipur journey">
+</button>
   </div>
 
   <div class="meetup-item">
@@ -979,6 +1019,9 @@ body{
       Indha naala ennaala eppovume marakka mudiyadhu,
       my pondaati! ❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-08.jpeg" alt="The most unforgettable morning">
+</button>
   </div>
 
   <div class="meetup-item">
@@ -993,6 +1036,9 @@ body{
       Chinna kovam irundhaalum, andha naalum
       namma story-la oru special memory! ❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-09.jpeg" alt="Valentine's gift and little moments">
+</button>
   </div>
  
 <div class="meetup-item">
@@ -1009,6 +1055,9 @@ body{
     un kooda pannina chinna chinna fun-um
     enakku oru azhagana memory, my pondaati! ❤️
   </p>
+ <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-10.jpeg" alt="Our special temple day">
+</button>
 </div>
 
   <div class="meetup-item">
@@ -1031,6 +1080,9 @@ body{
       andha surprise dhaan enakku romba precious.
       I love you, Nishahhh! 🥹❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-11.jpeg" alt="My first birthday surprise">
+</button>
   </div>
 
   <div class="meetup-item">
@@ -1046,6 +1098,9 @@ body{
       Aana oru chinna complaint, Nishahhh...
       annikku enakku oru kiss kooda tharala! 😜💋
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-12.jpeg" alt="Our 3D show">
+</button>
   </div>
 
   <div class="meetup-item">
@@ -1062,6 +1117,9 @@ body{
       Andha closeness, happiness ellame enakku
       romba precious, my pondaati! ❤️
     </p>
+   <button class="meetup-photo" type="button" data-meetup-photo>
+  <img src="photos/meetup/meetup-13.jpeg" alt="One of my favourite memories">
+</button>
   </div>
 
 </div>
@@ -1220,13 +1278,16 @@ const lightboxImage=document.getElementById('lightboxImage');
 const lightboxCount=document.getElementById('lightboxCount');
 let activePhoto=0,touchStartX=0,touchStartY=0,lastFocusedPhoto=null;
 let viewingKissPhotos=false;
-
+let viewingMeetupPhotos=false;
+const meetupPhotoButtons=[...document.querySelectorAll('[data-meetup-photo]')];
 const kissPhotoImages=[...document.querySelectorAll('.kiss-gallery img')];
 
 function showPhoto(index){
- const photos=viewingKissPhotos
-  ?kissPhotoImages
-  :photoButtons.map(button=>button.querySelector('img'));
+ const photos=viewingMeetupPhotos
+  ?meetupPhotoButtons.map(button=>button.querySelector('img'))
+  :viewingKissPhotos
+    ?kissPhotoImages
+    :photoButtons.map(button=>button.querySelector('img'));
 
  activePhoto=(index+photos.length)%photos.length;
  const source=photos[activePhoto];
@@ -1238,6 +1299,7 @@ function showPhoto(index){
 
 function openPhoto(index){
  viewingKissPhotos=false;
+ viewingMeetupPhotos=false;
  lastFocusedPhoto=document.activeElement;
  showPhoto(index);
  lightbox.classList.add('open');
@@ -1259,6 +1321,7 @@ kissPhotoImages.forEach((img,index)=>{
  img.style.cursor='zoom-in';
  img.addEventListener('click',()=>{
   viewingKissPhotos=true;
+  viewingMeetupPhotos=false;
   lastFocusedPhoto=img;
   showPhoto(index);
   lightbox.classList.add('open');
@@ -1266,6 +1329,17 @@ kissPhotoImages.forEach((img,index)=>{
   lightbox.querySelector('.lightbox-close').focus();
  });
 });
+meetupPhotoButtons.forEach((button,index)=>{
+ button.addEventListener('click',()=>{
+  viewingMeetupPhotos=true;
+  viewingKissPhotos=false;
+  lastFocusedPhoto=button;
+  showPhoto(index);
+  lightbox.classList.add('open');
+  document.body.style.overflow='hidden';
+  lightbox.querySelector('.lightbox-close').focus();
+ });
+}); 
 lightbox.querySelector('.lightbox-close').addEventListener('click',closePhoto);
 lightbox.querySelector('.lightbox-prev').addEventListener('click',()=>showPhoto(activePhoto-1));
 lightbox.querySelector('.lightbox-next').addEventListener('click',()=>showPhoto(activePhoto+1));
